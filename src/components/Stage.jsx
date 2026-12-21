@@ -5,6 +5,9 @@ import React, {
   useImperativeHandle,
   forwardRef
 } from 'react';
+import gsap from 'gsap';
+import { animate as motionAnimate, stagger as motionStagger } from 'motion';
+import Lenis from 'lenis';
 import { BOX_CONFIGS, PORTFOLIO_DATA } from '../data/portfolioData';
 import Box3D from './Box3D';
 import Claw from './Claw';
@@ -51,7 +54,54 @@ const Stage = forwardRef(function Stage(
   const queueRef = useRef(null);
   const insideRef = useRef(false);
   const initialTimerRef = useRef(null);
+  const idleTweenRef = useRef(null);
+  const lenisRef = useRef(null);
+  const lenisRafRef = useRef(null);
   const GRef = useRef(null);
+
+  const destroyLenis = () => {
+    if (lenisRafRef.current) {
+      cancelAnimationFrame(lenisRafRef.current);
+      lenisRafRef.current = null;
+    }
+    if (lenisRef.current) {
+      lenisRef.current.destroy();
+      lenisRef.current = null;
+    }
+  };
+
+  const initLenis = (inEl) => {
+    if (isReducedMotion() || !inEl) return;
+    destroyLenis();
+    const lenis = new Lenis({
+      wrapper: inEl,
+      content: inEl,
+      lerp: 0.1,
+      smoothWheel: true,
+      syncTouch: false,
+      overscroll: false,
+      autoRaf: false
+    });
+    lenisRef.current = lenis;
+    const raf = (time) => {
+      if (!lenisRef.current) return;
+      lenisRef.current.raf(time);
+      lenisRafRef.current = requestAnimationFrame(raf);
+    };
+    lenisRafRef.current = requestAnimationFrame(raf);
+  };
+
+  const animatePanelEntrance = (inEl) => {
+    if (!inEl || isReducedMotion()) return;
+    const children = Array.from(inEl.children);
+    if (children.length) {
+      motionAnimate(
+        children,
+        { opacity: [0, 1], y: [14, 0] },
+        { delay: motionStagger(0.05), duration: 0.35 }
+      );
+    }
+  };
   const boxDataRef = useRef(
     BOX_CONFIGS.map(() => ({ x: 0, top: 0, h: 0, w: 0 }))
   );
@@ -63,54 +113,176 @@ const Stage = forwardRef(function Stage(
   const wait = (ms) =>
     new Promise((resolve) => setTimeout(resolve, isReducedMotion() ? 0 : ms));
 
+  const TABLET_POS = {
+    5: [-1.0, 0, -5, 5, 2.8, -0.01],
+    0: [0.0, 0, -5, -4, -1.8, 0.01],
+    6: [1.0, 0, -5, -5, -3.0, -0.01],
+    1: [-0.5, 1, -5, 5, -2.4, 0.01],
+    2: [0.5, 1, -5, -5, 2.2, -0.01],
+    3: [-0.5, 2, -5, 5, -2.0, 0.01],
+    4: [0.5, 2, -5, -5, 3.0, -0.01]
+  };
+  const MOBILE_POS = {
+    0: [-0.5, 0],
+    1: [0.5, 0],
+    2: [-0.5, 1],
+    3: [0.5, 1],
+    4: [-0.5, 2],
+    5: [0.5, 2],
+    6: [0.0, 3]
+  };
+
   const geo = () => {
     const st = stageRef.current;
     if (!st) return;
     const sw = st.clientWidth;
-    const sh = st.clientHeight;
-    const mob = sw < 768;
-    const W = mob
-      ? Math.min(140, sw * 0.35)
-      : Math.min(250, Math.max(160, sw * 0.165));
-    let k = mob ? 2.2 : 1.85;
-    if (W * k > sw - 16) k = (sw - 16) / W;
+    const baseStageH = Math.max(560, window.innerHeight - 72 - 48);
+    const isMobile = sw < 768;
+    const isTablet = sw >= 768 && sw < 1024;
+    const bgEl = st.querySelector('.bg');
+    const bgBottom = bgEl
+      ? bgEl.offsetTop + bgEl.offsetHeight
+      : isMobile
+        ? 84
+        : Math.round(
+            Math.min(86, Math.max(42, window.innerHeight * 0.075)) +
+              Math.min(178, Math.max(40, sw * 0.106)) * 0.84
+          );
+
+    let W, H, D, gapX, gapY, topProj, stepX, rowYs, lastRowBottom;
+
+    if (isMobile) {
+      gapX = 24;
+      gapY = 24;
+      const gridW = Math.max(260, sw - 32);
+      W = Math.floor((gridW - gapX) / 2);
+      H = Math.round(W * 0.64);
+      D = Math.round(W * 0.34);
+      topProj = 0;
+      stepX = W + gapX;
+      const row0Top = bgBottom + 42;
+      const rowStepY = H + gapY;
+      rowYs = [0, 1, 2, 3].map((r) => row0Top + H / 2 + r * rowStepY);
+      lastRowBottom = row0Top + 3 * rowStepY + H;
+    } else if (isTablet) {
+      gapX = 24;
+      gapY = 26;
+      const gridW = Math.min(sw * 0.88, 860);
+      W = Math.floor((gridW - 2 * gapX) / 3);
+      H = Math.round(W * 0.60);
+      D = Math.round(W * 0.42);
+      topProj = Math.round(D * 0.14);
+      stepX = W + gapX;
+      const row0Top = bgBottom + 44 + topProj;
+      const rowStepY = H + gapY + topProj;
+      rowYs = [0, 1, 2].map((r) => row0Top + H / 2 + r * rowStepY);
+      lastRowBottom = row0Top + 2 * rowStepY + H;
+    } else {
+      gapX = Math.round(Math.min(32, Math.max(24, sw * 0.02)));
+      gapY = gapX;
+      const gridW = Math.min(sw * 0.85, 1400);
+      W = Math.floor((gridW - 3 * gapX) / 4);
+      H = Math.round(W * 0.58);
+      D = Math.round(W * 0.44);
+      topProj = Math.round(D * 0.14);
+      stepX = W + gapX;
+      const row0Top = bgBottom + 46 + topProj;
+      const row1Top = row0Top + H + gapY + topProj;
+      rowYs = [row0Top + H / 2, row1Top + H / 2];
+      lastRowBottom = row1Top + H;
+    }
+
+    const neededH = Math.round(lastRowBottom + 66);
+    const sh = Math.max(baseStageH, neededH);
+    st.style.height = sh + 'px';
+
+    const extraY = Math.max(0, Math.round((sh - neededH) * 0.86));
+    if (extraY > 0) {
+      rowYs = rowYs.map((y) => y + extraY);
+    }
+
+    // Ukuran kardus saat diangkat/dibuka dipertahankan sama persis seperti sebelumnya
+    const origW = isMobile
+      ? Math.min(110, Math.max(82, Math.min(sw * 0.225, baseStageH * 0.19)))
+      : Math.min(245, Math.max(132, Math.min(sw * 0.175, baseStageH * 0.28)));
+    const origH = origW * (isMobile ? 0.66 : 0.58);
+    const origD = origW * (isMobile ? 0.52 : 0.50);
+    let k = isMobile ? 2.8 : 1.95;
+    if (origW * k > sw - 16) k = (sw - 16) / origW;
+    const liftW = origW * k;
+    const liftH = origH * k;
+    const liftD = origD * k;
+
+    const idleClawTop = -Math.round(H * 0.35 + 160);
     GRef.current = {
       sw,
       sh,
+      viewH: baseStageH,
       W,
-      H: W * (mob ? 0.7 : 0.6),
-      D: W * (mob ? 0.66 : 0.62),
-      k
+      H,
+      D,
+      k,
+      liftW,
+      liftH,
+      liftD,
+      stepX,
+      mode: isMobile ? 'mobile' : isTablet ? 'tablet' : 'desktop',
+      rowYs,
+      backY: rowYs[0],
+      frontY: rowYs[rowYs.length - 1],
+      idleClawTop
     };
+  };
+
+  const pilePos = (i) => {
+    const G = GRef.current;
+    if (G.mode === 'mobile') {
+      const [col, row] = MOBILE_POS[i];
+      const x = G.sw * 0.5 + col * G.stepX;
+      const y = G.rowYs[row];
+      const z = 14 + row * 6 + i;
+      return { x, y, rx: 0, ry: 0, rz: 0, z };
+    }
+    if (G.mode === 'tablet') {
+      const [col, row, rx, ry, rz, dyH] = TABLET_POS[i];
+      const x = G.sw * 0.5 + col * G.stepX;
+      const y = G.rowYs[row] + dyH * G.H;
+      const z = 14 + row * 10 + Math.round(col + 2);
+      return { x, y, rx, ry, rz, z };
+    }
+    const [col, row, rx, ry, rz, dyH] = BOX_CONFIGS[i].pos;
+    const x = G.sw * 0.5 + col * G.stepX;
+    const y = G.rowYs[row] + dyH * G.H;
+    const z = Math.min(54, Math.max(10, 12 + row * 18 + Math.round(col + 3)));
+    return { x, y, rx, ry, rz, z };
   };
 
   const put = (i, m, dur) => {
     const b = boxDataRef.current[i];
     const G = GRef.current;
     if (!G) return;
-    const p = BOX_CONFIGS[i].pos;
+    const pp = pilePos(i);
     const lift = m > 0;
     const el = boxRefs.current[i];
     if (!el) return;
 
-    let s = m ? G.k : 1;
-    let x = m ? G.sw / 2 : p[0] * G.sw;
-    let h = G.H * s;
-    let y = m ? 120 + h / 2 : p[1] * G.sh;
-    let w = G.W * s;
-    let d = G.D * s;
+    let s = 1;
+    let x = m ? G.sw / 2 : pp.x;
+    let w = m ? G.liftW : G.W;
+    let h = m ? G.liftH : G.H;
+    let d = m ? G.liftD : G.D;
+    let y = m ? 120 + h / 2 : pp.y;
 
     if (m === 2) {
       const A = G.sw - (G.sw < 768 ? 16 : 48);
-      const B = G.sh - (G.sw < 768 ? 16 : 32);
+      const B = G.viewH - (G.sw < 768 ? 16 : 32);
       d = Math.min(200, A * 0.15);
       s = 1400 / (1400 + d / 2);
       w = A / s;
       h = B / s;
-      y = G.sh / 2;
+      y = G.viewH / 2;
     }
 
-    const pileZ = Math.round(p[1] * 30);
     const liftZ = m === 2 ? 85 : 65;
     el.style.setProperty('--dur', dur + 's');
     el.style.setProperty('--W', w + 'px');
@@ -118,14 +290,14 @@ const Stage = forwardRef(function Stage(
     el.style.setProperty('--D', d + 'px');
     el.style.left = x + 'px';
     el.style.top = y + 'px';
-    el.style.zIndex = lift ? liftZ.toString() : pileZ.toString();
+    el.style.zIndex = lift ? liftZ.toString() : pp.z.toString();
     el.style.transform =
       'translate(-50%,-50%) ' +
       (m === 2
         ? 'rotateX(0deg) rotateY(0deg) rotateZ(0deg)'
         : lift
-        ? 'rotateX(-7deg) rotateY(-11deg) rotateZ(0deg)'
-        : `rotateX(${p[2]}deg) rotateY(${p[3]}deg) rotateZ(${p[4]}deg)`);
+          ? 'rotateX(-7deg) rotateY(-11deg) rotateZ(0deg)'
+          : `rotateX(${pp.rx}deg) rotateY(${pp.ry}deg) rotateZ(${pp.rz}deg)`);
 
     b.x = x;
     b.top = y - h / 2;
@@ -186,6 +358,7 @@ const Stage = forwardRef(function Stage(
     const i = curRef.current;
     if (i === null) return;
     insideRef.current = false;
+    destroyLenis();
     setShowBack(false);
     const st = stageRef.current;
     if (!st) return;
@@ -227,6 +400,7 @@ const Stage = forwardRef(function Stage(
     }
     if (i === curRef.current && i !== null) return;
     busyRef.current = true;
+    idleTweenRef.current?.pause();
 
     if (insideRef.current) {
       await zoomOut();
@@ -256,8 +430,7 @@ const Stage = forwardRef(function Stage(
       await wait(850);
 
       if (o) {
-        const p = BOX_CONFIGS[prev].pos;
-        o.style.zIndex = Math.round(p[1] * 30).toString();
+        o.style.zIndex = pilePos(prev).z.toString();
         const bPrev = boxDataRef.current[prev];
         claw(bPrev.x, bPrev.top, bPrev.w, bPrev.h, 0.24, true);
       }
@@ -269,10 +442,11 @@ const Stage = forwardRef(function Stage(
       setCurrentBoxIndex(null);
       const G = GRef.current;
       if (G) {
-        claw(G.sw / 2, -90, G.W, G.H, 0.75, true);
+        claw(G.sw / 2, G.idleClawTop, G.W, G.H, 0.75, true);
       }
       await wait(750);
       busyRef.current = false;
+      if (!isReducedMotion()) idleTweenRef.current?.play();
       return;
     }
 
@@ -314,6 +488,8 @@ const Stage = forwardRef(function Stage(
     const inEl = document.getElementById('in-' + BOX_CONFIGS[i].id);
     const h2 = inEl ? inEl.querySelector('h2') : null;
     if (h2) h2.focus({ preventScroll: true });
+    initLenis(inEl);
+    animatePanelEntrance(inEl);
 
     busyRef.current = false;
     if (queueRef.current !== null) {
@@ -340,9 +516,9 @@ const Stage = forwardRef(function Stage(
 
     const G = GRef.current;
     if (curRef.current === null || (boxStatusRef.current[curRef.current]?.pile ?? true)) {
-      claw(G.sw / 2, -90, G.W, G.H, 0, true);
+      claw(G.sw / 2, G.idleClawTop, G.W, G.H, 0, true);
     } else if (insideRef.current) {
-      claw(G.sw / 2, -260, G.W, G.H, 0, false);
+      claw(G.sw / 2, G.idleClawTop - 120, G.W, G.H, 0, false);
     } else {
       const b = boxDataRef.current[curRef.current];
       claw(b.x, b.top, b.w, b.h, 0, false);
@@ -380,9 +556,23 @@ const Stage = forwardRef(function Stage(
     window.addEventListener('resize', handleResize);
     window.addEventListener('orientationchange', handleOrientation);
 
+    if (!isReducedMotion() && clawRef.current) {
+      idleTweenRef.current = gsap.to(clawRef.current, {
+        rotation: 0.6,
+        transformOrigin: 'center -200px',
+        duration: 2.4,
+        ease: 'sine.inOut',
+        yoyo: true,
+        repeat: -1,
+        paused: true
+      });
+    }
+
     return () => {
       if (initialTimerRef.current) clearTimeout(initialTimerRef.current);
       clearTimeout(resizeTimer);
+      destroyLenis();
+      idleTweenRef.current?.kill();
       window.removeEventListener('resize', handleResize);
       window.removeEventListener('orientationchange', handleOrientation);
     };

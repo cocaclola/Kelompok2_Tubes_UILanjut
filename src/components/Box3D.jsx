@@ -52,8 +52,12 @@ export default function Box3D({
           <div className="df pf">
             <div className="t">
               {l1}
-              <br />
-              {l2 || ''}
+              {l2 ? (
+                <>
+                  <br />
+                  {l2}
+                </>
+              ) : null}
             </div>
             <div className="sm">Sekotak ide berani &amp; keseruan yang serius</div>
           </div>
@@ -63,8 +67,12 @@ export default function Box3D({
           <div className="df pf">
             <div className="t">
               {l1}
-              <br />
-              {l2 || ''}
+              {l2 ? (
+                <>
+                  <br />
+                  {l2}
+                </>
+              ) : null}
             </div>
             <i className="face"></i>
             <span className="tg">{config.tag}</span>
@@ -78,7 +86,7 @@ export default function Box3D({
             e.stopPropagation();
             onHitClick(index);
           }}
-          aria-label={`Buka kardus ${config.title}`}
+          aria-label={`Buka kardus ${config.boxTitle || config.title}`}
         ></button>
       </div>
     </div>

@@ -1,0 +1,480 @@
+[
+  {
+    "id": "p1",
+    "title": "Website Absensi Sekolah",
+    "category": "Web Development",
+    "description": "Sistem informasi absensi sekolah berbasis web yang dirancang untuk mengotomatisasi pencatatan kehadiran siswa dan staf pengajar menggunakan Laravel, PHP, dan MySQL.",
+    "techStack": [
+      "Laravel",
+      "PHP",
+      "MySQL",
+      "Bootstrap",
+      "JavaScript"
+    ],
+    "members": [
+      {
+        "id": "m1",
+        "role": "Full-Stack Development"
+      }
+    ],
+    "gallery": [
+      {
+        "src": "",
+        "alt": "Website Absensi Sekolah"
+      }
+    ],
+    "demoUrl": "#",
+    "repoUrl": "#"
+  },
+  {
+    "id": "p2",
+    "title": "FitTrack",
+    "category": "Web Development",
+    "description": "Aplikasi web interaktif untuk pemantauan nutrisi dan kalori harian yang memudahkan pengguna dalam mengontrol asupan gizi dan melacak progres kebugaran.",
+    "techStack": [
+      "PHP",
+      "MySQL",
+      "JavaScript",
+      "CSS3",
+      "Chart.js"
+    ],
+    "members": [
+      {
+        "id": "m1",
+        "role": "Web Application Developer"
+      }
+    ],
+    "gallery": [
+      {
+        "src": "",
+        "alt": "FitTrack"
+      }
+    ],
+    "demoUrl": "#",
+    "repoUrl": "#"
+  },
+  {
+    "id": "p3",
+    "title": "Website Company Profile — Beltway Office Park",
+    "category": "Web Development",
+    "description": "Website company profile profesional untuk kawasan properti komersial Beltway Office Park di bawah naungan PT Imeco Inter Saran (SBU Property and Infrastructure).",
+    "techStack": [
+      "HTML5",
+      "CSS3",
+      "JavaScript",
+      "PHP"
+    ],
+    "members": [
+      {
+        "id": "m1",
+        "role": "Website Development"
+      }
+    ],
+    "gallery": [
+      {
+        "src": "",
+        "alt": "Beltway Office Park"
+      }
+    ],
+    "demoUrl": "https://beltwayofficepark.com/",
+    "repoUrl": "#"
+  },
+  {
+    "id": "p4",
+    "title": "Aplikasi To-Do List",
+    "category": "Web Development",
+    "description": "Aplikasi pengelolaan tugas harian yang intuitif, cepat, dan ringan dengan penyimpanan data lokal di browser menggunakan LocalStorage API.",
+    "techStack": [
+      "JavaScript",
+      "LocalStorage API",
+      "HTML5",
+      "CSS3"
+    ],
+    "members": [
+      {
+        "id": "m1",
+        "role": "Web Application Developer"
+      }
+    ],
+    "gallery": [
+      {
+        "src": "",
+        "alt": "Aplikasi To-Do List"
+      }
+    ],
+    "demoUrl": "#",
+    "repoUrl": "#"
+  },
+  {
+    "id": "p5",
+    "title": "Aplikasi Pencatatan Keuangan",
+    "category": "Web Development",
+    "description": "Aplikasi web pencatatan keuangan pribadi dan usaha mikro untuk mencatat aliran transaksi kas masuk (income) dan kas keluar (expense) secara transparan.",
+    "techStack": [
+      "PHP",
+      "MySQL",
+      "JavaScript",
+      "CSS3"
+    ],
+    "members": [
+      {
+        "id": "m1",
+        "role": "Web Application Developer"
+      }
+    ],
+    "gallery": [
+      {
+        "src": "",
+        "alt": "Aplikasi Pencatatan Keuangan"
+      }
+    ],
+    "demoUrl": "#",
+    "repoUrl": "#"
+  },
+  {
+    "id": "p6",
+    "title": "Sistem Layanan Pengaduan Sekolah",
+    "category": "Web Development",
+    "description": "Sistem informasi layanan pengaduan dan aspirasi sekolah yang dibangun untuk memfasilitasi komunikasi transparan dan akuntabel antara siswa, wali, dan pihak sekolah.",
+    "techStack": [
+      "Laravel",
+      "PHP",
+      "MySQL",
+      "Bootstrap",
+      "JavaScript"
+    ],
+    "members": [
+      {
+        "id": "m1",
+        "role": "Information System Developer"
+      }
+    ],
+    "gallery": [
+      {
+        "src": "",
+        "alt": "Sistem Layanan Pengaduan Sekolah"
+      }
+    ],
+    "demoUrl": "#",
+    "repoUrl": "#"
+  },
+  {
+    "id": "p7",
+    "title": "Sistem Monitoring Kekeringan di Gunungkidul",
+    "category": "Web Development",
+    "description": "Sistem informasi pemantauan kondisi kekeringan regional di Kabupaten Gunungkidul untuk pemetaan titik rawan dan koordinasi distribusi bantuan air bersih.",
+    "techStack": [
+      "PHP",
+      "MySQL",
+      "JavaScript",
+      "Web GIS",
+      "CSS3"
+    ],
+    "members": [
+      {
+        "id": "m1",
+        "role": "Information System Developer"
+      }
+    ],
+    "gallery": [
+      {
+        "src": "",
+        "alt": "Monitoring Kekeringan Gunungkidul"
+      }
+    ],
+    "demoUrl": "#",
+    "repoUrl": "#"
+  },
+  {
+    "id": "p8",
+    "title": "Business Process Analyst — PT Pegadaian",
+    "category": "Business Analysis",
+    "description": "Proyek analisis proses bisnis komprehensif pada layanan operasional PT Pegadaian dengan investigasi alur AS-IS, Root Cause Analysis, dan pemodelan TO-BE BPMN 2.0.",
+    "techStack": [
+      "BPMN 2.0",
+      "Bizagi",
+      "Draw.io",
+      "Process Modeling",
+      "Gap Analysis"
+    ],
+    "members": [
+      {
+        "id": "m1",
+        "role": "Business Process Analyst"
+      }
+    ],
+    "gallery": [
+      {
+        "src": "",
+        "alt": "BPMN PT Pegadaian"
+      }
+    ],
+    "demoUrl": "#",
+    "repoUrl": "#"
+  },
+  {
+    "id": "p9",
+    "title": "UI/UX Designer — PT Pegadaian",
+    "category": "UI/UX Design",
+    "description": "Studi kasus perancangan antarmuka dan pengalaman pengguna (UI/UX) untuk aplikasi digital PT Pegadaian, mencakup user journey, wireframing, dan prototipe Figma.",
+    "techStack": [
+      "Figma",
+      "UI/UX Research",
+      "Wireframing",
+      "Interactive Prototyping",
+      "Design System"
+    ],
+    "members": [
+      {
+        "id": "m1",
+        "role": "UI/UX Designer"
+      }
+    ],
+    "gallery": [
+      {
+        "src": "",
+        "alt": "UI/UX PT Pegadaian"
+      }
+    ],
+    "demoUrl": "#",
+    "repoUrl": "#"
+  },
+  {
+    "id": "p10",
+    "title": "Enterprise Architecture — PT Graha Kreatif",
+    "category": "Enterprise Architecture",
+    "description": "Perancangan blueprint Enterprise Architecture untuk PT Graha Kreatif mengadopsi TOGAF ADM, menyelaraskan tujuan strategis bisnis dengan arsitektur TI.",
+    "techStack": [
+      "TOGAF ADM",
+      "Enterprise Architecture",
+      "ArchiMate",
+      "Business-IT Alignment"
+    ],
+    "members": [
+      {
+        "id": "m1",
+        "role": "Enterprise Architecture Analyst"
+      }
+    ],
+    "gallery": [
+      {
+        "src": "",
+        "alt": "TOGAF PT Graha Kreatif"
+      }
+    ],
+    "demoUrl": "#",
+    "repoUrl": "#"
+  },
+  {
+    "id": "p11",
+    "title": "Data Analyst — Dataset Toko Retail",
+    "category": "Data Analytics",
+    "description": "Analisis data transaksi penjualan pada toko ritel untuk menggali pola belanja pelanggan, mengidentifikasi produk unggulan, dan memvisualisasikan tren penjualan.",
+    "techStack": [
+      "Python",
+      "Pandas",
+      "SQL",
+      "Data Cleaning",
+      "Data Visualization"
+    ],
+    "members": [
+      {
+        "id": "m1",
+        "role": "Data Analyst"
+      }
+    ],
+    "gallery": [
+      {
+        "src": "",
+        "alt": "Data Analyst Retail Dashboard"
+      }
+    ],
+    "demoUrl": "#",
+    "repoUrl": "#"
+  },
+  {
+    "id": "p12",
+    "title": "Validasi & Monitoring Proyek Konstruksi — PT Telkom Akses (NBC)",
+    "category": "Project Management",
+    "description": "Validasi dan verifikasi dokumen proyek konstruksi pada sistem digital PT Telkom Akses (Division Construction, Unit New Business Construction), mencakup pemeriksaan kesesuaian data dan monitoring administrasi proyek.",
+    "techStack": [
+      "Microsoft Office",
+      "Data Analysis",
+      "Project Management",
+      "Document Verification"
+    ],
+    "members": [
+      {
+        "id": "m2",
+        "role": "Construction Project Intern"
+      }
+    ],
+    "gallery": [
+      {
+        "src": "",
+        "alt": "Monitoring Proyek Konstruksi PT Telkom Akses"
+      }
+    ],
+    "demoUrl": "#",
+    "repoUrl": "#"
+  },
+  {
+    "id": "p13",
+    "title": "Pemodelan & Rekayasa Proses Bisnis (AS-IS ke TO-BE BPMN)",
+    "category": "Business Analysis",
+    "description": "Pemodelan proses bisnis dengan notasi BPMN serta analisis proses AS-IS dan perancangan diagram proses bisnis TO-BE berbasis studi jurnal menggunakan Visual Paradigm dan Miro.",
+    "techStack": [
+      "BPMN 2.0",
+      "Visual Paradigm",
+      "Miro",
+      "Business Process Analysis"
+    ],
+    "members": [
+      {
+        "id": "m2",
+        "role": "Business Process Modeling Assistant"
+      }
+    ],
+    "gallery": [
+      {
+        "src": "",
+        "alt": "Diagram BPMN AS-IS dan TO-BE"
+      }
+    ],
+    "demoUrl": "#",
+    "repoUrl": "#"
+  },
+  {
+    "id": "p14",
+    "title": "Analisis & Perancangan Sistem Informasi (UML Blueprint)",
+    "category": "System Analysis",
+    "description": "Perancangan dokumentasi dan arsitektur sistem informasi meliputi Use Case Diagram, Activity Diagram, Class Diagram, serta prototipe rancangan sistem menggunakan Visual Paradigm dan Figma.",
+    "techStack": [
+      "Visual Paradigm",
+      "UML",
+      "System Analysis",
+      "Figma"
+    ],
+    "members": [
+      {
+        "id": "m2",
+        "role": "System Analyst Assistant"
+      }
+    ],
+    "gallery": [
+      {
+        "src": "",
+        "alt": "Blueprint UML Analisis Sistem"
+      }
+    ],
+    "demoUrl": "#",
+    "repoUrl": "#"
+  },
+  {
+    "id": "p15",
+    "title": "Perencanaan & Penjadwalan Manajemen Proyek SI",
+    "category": "Project Management",
+    "description": "Penyusunan timeline proyek, alokasi sumber daya (resource), project schedule, serta pelacakan progres tugas besar sistem informasi menggunakan Microsoft Project dan Jira.",
+    "techStack": [
+      "Microsoft Project",
+      "Jira",
+      "Project Management",
+      "Miro"
+    ],
+    "members": [
+      {
+        "id": "m2",
+        "role": "Project Management Assistant"
+      }
+    ],
+    "gallery": [
+      {
+        "src": "",
+        "alt": "Timeline dan Schedule Microsoft Project"
+      }
+    ],
+    "demoUrl": "#",
+    "repoUrl": "#"
+  },
+  {
+    "id": "p16",
+    "title": "Sistem Informasi Berbasis Web (Laravel & MySQL)",
+    "category": "Web Development",
+    "description": "Perancangan dan pengembangan aplikasi sistem informasi berbasis website dengan manajemen basis data relasional menggunakan PHP, Laravel, HTML, CSS, JavaScript, MySQL, phpMyAdmin, dan XAMPP.",
+    "techStack": [
+      "Laravel",
+      "PHP",
+      "MySQL",
+      "JavaScript",
+      "HTML5",
+      "CSS3"
+    ],
+    "members": [
+      {
+        "id": "m3",
+        "role": "Web Developer"
+      }
+    ],
+    "gallery": [
+      {
+        "src": "",
+        "alt": "Sistem Informasi Berbasis Web Laravel"
+      }
+    ],
+    "demoUrl": "#",
+    "repoUrl": "#"
+  },
+  {
+    "id": "p17",
+    "title": "Dashboard Analisis Data Interaktif (Python & Streamlit)",
+    "category": "Data Analytics",
+    "description": "Pengolahan, analisis data, dan pengembangan dashboard visualisasi interaktif berbasis web untuk mendukung analisis bisnis menggunakan Python, Streamlit, Google Colab, dan SQL.",
+    "techStack": [
+      "Python",
+      "Streamlit",
+      "Google Colab",
+      "SQL",
+      "Data Visualization"
+    ],
+    "members": [
+      {
+        "id": "m3",
+        "role": "Data & Dashboard Developer"
+      }
+    ],
+    "gallery": [
+      {
+        "src": "",
+        "alt": "Dashboard Analisis Data Streamlit"
+      }
+    ],
+    "demoUrl": "#",
+    "repoUrl": "#"
+  },
+  {
+    "id": "p18",
+    "title": "Desain UI/UX & Analisis Bisnis Aplikasi",
+    "category": "UI/UX Design",
+    "description": "Analisis kebutuhan bisnis, perancangan alur antarmuka, dan pembuatan prototipe desain aplikasi yang kolaboratif menggunakan Figma, Canva, dan Google Workspace.",
+    "techStack": [
+      "Figma",
+      "Canva",
+      "UI/UX Research",
+      "Business Process Analysis"
+    ],
+    "members": [
+      {
+        "id": "m3",
+        "role": "UI/UX & Business Analyst"
+      }
+    ],
+    "gallery": [
+      {
+        "src": "",
+        "alt": "Desain UI/UX Aplikasi Figma"
+      }
+    ],
+    "demoUrl": "#",
+    "repoUrl": "#"
+  }
+]

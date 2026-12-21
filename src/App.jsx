@@ -2,9 +2,14 @@ import React, { useState, useRef, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Stage from './components/Stage';
 import LightboxModal from './components/LightboxModal';
+import AdminPage from './pages/AdminPage';
 import { BOX_CONFIGS, PORTFOLIO_DATA } from './data/portfolioData';
 
+const isAdminPath = () =>
+  typeof window !== 'undefined' && /^\/admin(\/|$)/.test(window.location.pathname);
+
 export default function App() {
+  const [adminMode, setAdminMode] = useState(isAdminPath);
   const stageRef = useRef(null);
 
   const [currentBoxIndex, setCurrentBoxIndex] = useState(null);
@@ -54,6 +59,18 @@ export default function App() {
   };
 
   useEffect(() => {
+    const onPopState = () => setAdminMode(isAdminPath());
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const handleNavigateHome = () => {
+    window.history.pushState({}, '', '/');
+    setAdminMode(false);
+  };
+
+  useEffect(() => {
+    if (adminMode) return;
     const onScroll = () => {
       const isScrolled =
         window.scrollY > 300 ||
@@ -62,9 +79,10 @@ export default function App() {
     };
     window.addEventListener('scroll', onScroll, true);
     return () => window.removeEventListener('scroll', onScroll, true);
-  }, []);
+  }, [adminMode]);
 
   useEffect(() => {
+    if (adminMode) return;
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
         if (lightbox.open) {
@@ -80,7 +98,11 @@ export default function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [lightbox.open, menuOpen, currentBoxIndex]);
+  }, [adminMode, lightbox.open, menuOpen, currentBoxIndex]);
+
+  if (adminMode) {
+    return <AdminPage onNavigateHome={handleNavigateHome} />;
+  }
 
   return (
     <>

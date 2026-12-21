@@ -193,7 +193,7 @@
       position: absolute;
       left: 0;
       right: 0;
-      top: 24%;
+      top: 20%;
       transform: translateY(-50%);
       text-align: center;
       font: 700 clamp(48px, 12.5vw, 210px)/.8 var(--f1);
@@ -223,12 +223,12 @@
     .pill {
       position: absolute;
       left: 50%;
-      bottom: 10px;
+      bottom: 8px;
       transform: translateX(-50%);
       z-index: 200;
-      padding: 8px 18px;
+      padding: 6px 16px;
       border-radius: 99px;
-      background: rgba(255, 255, 255, .7);
+      background: rgba(255, 255, 255, .78);
       backdrop-filter: blur(8px);
       font: 800 12px var(--f2);
       letter-spacing: .14em;
@@ -392,17 +392,18 @@
 
     .t {
       position: absolute;
-      top: 50%;
+      top: 56%;
       left: 0;
       width: 200%;
       transform: translateY(-50%);
       padding: 0 6%;
       font-weight: 900;
-      font-size: calc(var(--H) * .28);
-      line-height: .88;
+      font-size: max(11px, calc(var(--H) * .22));
+      line-height: .94;
       text-transform: uppercase;
       letter-spacing: -.02em;
-      color: var(--ink)
+      color: var(--ink);
+      white-space: nowrap
     }
 
     .dr .t {
@@ -718,100 +719,187 @@
       margin: 0 4px 4px 0
     }
 
-    /* ABOUT MEMBER CARD (MOCKUP STYLE) */
+    /* ABOUT MEMBER CARD (PORTRAIT 4:5 DESIGN) */
     .team-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-      margin-top: 14px
+      grid-template-columns: repeat(auto-fit, minmax(260px, 340px));
+      gap: 24px;
+      justify-content: center;
+      align-items: stretch;
+      margin-top: 16px
     }
 
-    @media (min-width:768px) {
+    @media (max-width:900px) {
       .team-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr))
+        grid-template-columns: repeat(2, minmax(0, 340px))
+      }
+    }
+
+    @media (max-width:600px) {
+      .team-grid {
+        grid-template-columns: minmax(0, 360px)
       }
     }
 
     .member-card {
-      background: #efe3c8;
-      border: 1.5px solid #a89476;
+      background: #F1E8D0;
+      border: 1px solid rgba(160, 122, 69, .4);
       border-radius: 16px;
-      padding: 16px;
+      padding: 0;
       text-align: left;
       display: flex;
       flex-direction: column;
+      overflow: hidden;
       cursor: pointer;
-      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+      box-shadow: 0 6px 18px rgba(80, 50, 20, .18);
+      transition: transform .25s ease, box-shadow .25s ease;
       color: var(--ink);
-      outline: none;
-      font: inherit
+      font: inherit;
+      position: relative
     }
 
-    .member-card:hover,
+    .member-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 26px rgba(80, 50, 20, .26)
+    }
+
     .member-card:focus-visible {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 20px rgba(27, 24, 19, .12);
-      border-color: var(--ink)
+      outline: 3px solid #b8440f;
+      outline-offset: 3px;
+      box-shadow: 0 10px 24px rgba(80, 50, 20, .22)
     }
 
     .member-photo-box {
       width: 100%;
-      height: 140px;
-      border: 1.5px dashed #8b8070;
-      border-radius: 10px;
+      aspect-ratio: 4 / 5;
+      flex-shrink: 0;
+      overflow: hidden;
+      position: relative;
+      background: #F1E8D0
+    }
+
+    .member-photo-box.is-placeholder {
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(255, 255, 255, .2);
-      margin-bottom: 12px;
-      color: #7a7265;
-      font-size: 14px;
-      overflow: hidden
+      border-bottom: 1.5px dashed rgba(160, 122, 69, .55);
+      background: repeating-linear-gradient(135deg, rgba(160, 122, 69, .04) 0 12px, transparent 12px 24px), #F1E8D0
     }
 
-    .member-photo-box:has(img) {
-      border-style: solid
+    .member-photo-box.has-photo::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 15%;
+      background: linear-gradient(to top, rgba(241, 232, 208, .35), transparent);
+      pointer-events: none
     }
 
     .member-photo-box img {
       width: 100%;
       height: 100%;
+      display: block;
       object-fit: cover;
-      object-position: center top
+      object-position: 50% 20%;
+      transition: transform 300ms ease
+    }
+
+    .member-card:hover .member-photo-box img,
+    .member-card:focus-visible .member-photo-box img {
+      transform: scale(1.03)
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+
+      .member-card,
+      .member-photo-box img {
+        transition: none !important
+      }
+
+      .member-card:hover .member-photo-box img,
+      .member-card:focus-visible .member-photo-box img {
+        transform: none !important
+      }
+    }
+
+    .rm .member-card:hover .member-photo-box img,
+    .rm .member-card:focus-visible .member-photo-box img {
+      transform: none !important
+    }
+
+    .photo-placeholder-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: calc(100% - 24px);
+      height: calc(100% - 24px);
+      border: 1.5px dashed rgba(160, 122, 69, .55);
+      border-radius: 12px;
+      text-align: center;
+      padding: 12px
+    }
+
+    .photo-placeholder-initials {
+      font-family: var(--f1);
+      font-weight: 700;
+      font-size: clamp(42px, 5vw, 56px);
+      line-height: 1;
+      letter-spacing: .04em;
+      color: rgba(27, 24, 19, .72)
+    }
+
+    .photo-placeholder-caption {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #6b6455
+    }
+
+    .member-card-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1
     }
 
     .member-name {
-      font-weight: 800;
-      font-size: 16px;
+      font-family: var(--f1);
+      font-weight: 700;
+      font-size: 20px;
       color: var(--ink);
-      line-height: 1.25;
-      margin-bottom: 2px
+      line-height: 1.2;
+      margin: 0 0 4px
     }
 
     .member-role {
-      font-size: 13.5px;
-      color: var(--ink);
-      opacity: .85;
-      margin-bottom: 12px
+      font-size: 14px;
+      color: #3a3426;
+      line-height: 1.35;
+      margin: 0 0 8px;
+      font-weight: 600
     }
 
     .member-edu {
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--gr);
-      line-height: 1.35;
-      margin-bottom: 14px
+      line-height: 1.4;
+      margin: 0 0 16px
     }
 
     .member-social-circles {
       display: flex;
       gap: 8px;
       align-items: center;
+      justify-content: flex-start;
       margin-top: auto
     }
 
     .social-circle {
-      width: 24px;
-      height: 24px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       border: 1.5px solid var(--ink);
       display: inline-flex;
@@ -819,16 +907,24 @@
       justify-content: center;
       background: transparent;
       color: var(--ink);
-      font-size: 11px;
-      transition: background .15s ease, color .15s ease
+      text-decoration: none;
+      transition: background .15s ease, color .15s ease, transform .15s ease;
+      flex-shrink: 0
     }
 
     .social-circle:hover {
       background: var(--ink);
-      color: #faf6ea
+      color: #faf6ea;
+      transform: translateY(-1px)
     }
 
-    /* MEMBER DETAIL LAYOUT (MOCKUP STYLE) */
+    .social-circle:focus-visible {
+      outline: 3px solid #b8440f;
+      outline-offset: 2px;
+      box-shadow: none
+    }
+
+    /* MEMBER DETAIL LAYOUT (STICKY 3:4 PORTRAIT) */
     .detail-breadcrumb {
       display: inline-flex;
       align-items: center;
@@ -895,7 +991,7 @@
       font-weight: 700;
       font-size: 13px;
       cursor: pointer;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
       text-decoration: none;
       transition: background .15s ease, color .15s ease;
       font: inherit
@@ -908,19 +1004,16 @@
 
     .detail-layout {
       display: grid;
-      grid-template-columns: 220px 1fr;
-      gap: 28px;
+      grid-template-columns: minmax(220px, 320px) 1fr;
+      gap: 32px;
       align-items: start
     }
 
-    @media (max-width:767px) {
-      .detail-layout {
-        grid-template-columns: 1fr;
-        gap: 20px
-      }
-    }
-
     .detail-left-col {
+      position: sticky;
+      top: 16px;
+      width: 100%;
+      max-width: 320px;
       display: flex;
       flex-direction: column;
       gap: 16px
@@ -929,32 +1022,49 @@
     .detail-right-col {
       display: flex;
       flex-direction: column;
-      gap: 16px
+      gap: 18px;
+      min-width: 0
     }
 
     .detail-photo-box {
       width: 100%;
-      height: 240px;
-      border: 1.5px dashed #8b8070;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(255, 255, 255, .2);
-      color: #7a7265;
-      font-size: 15px;
-      overflow: hidden
+      aspect-ratio: 3 / 4;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      background: #F1E8D0;
+      border: 1px solid rgba(160, 122, 69, .4);
+      box-shadow: 0 6px 18px rgba(80, 50, 20, .16)
     }
 
-    .detail-photo-box:has(img) {
-      border-style: solid
+    .detail-photo-box.is-placeholder {
+      display: flex;
+      align-items: center;
+      justify-content: center
     }
 
     .detail-photo-box img {
       width: 100%;
       height: 100%;
+      display: block;
       object-fit: cover;
-      object-position: center top
+      object-position: 50% 20%
+    }
+
+    @media (max-width:680px) {
+      .detail-layout {
+        grid-template-columns: 1fr;
+        gap: 20px
+      }
+
+      .detail-left-col {
+        position: static;
+        max-width: 100%
+      }
+
+      .detail-photo-box {
+        aspect-ratio: 4 / 5
+      }
     }
 
     .detail-section-title {
@@ -973,7 +1083,7 @@
     .pill-chip {
       display: inline-flex;
       align-items: center;
-      padding: 4px 10px;
+      padding: 4px 12px;
       border: 1.5px solid var(--ink);
       border-radius: 99px;
       background: #efe3c8;
@@ -1000,29 +1110,30 @@
     }
 
     .member-detail-name {
-      font-size: clamp(22px, 3vw, 30px);
-      font-weight: 800;
+      font-family: var(--f1);
+      font-size: clamp(24px, 3.2vw, 34px);
+      font-weight: 700;
       color: var(--ink);
-      margin: 0;
-      line-height: 1.2
+      margin: 0 0 4px;
+      line-height: 1.15
     }
 
     .member-detail-role {
-      font-size: 14.5px;
-      color: var(--ink);
-      opacity: .85;
+      font-size: 15px;
+      color: #3a3426;
+      font-weight: 600;
       margin: 0
     }
 
     .member-detail-bio {
-      margin: 0 0 8px;
-      line-height: 1.55
+      margin: 0;
+      line-height: 1.6
     }
 
     .member-detail-edu {
-      font-size: 13.5px;
+      font-size: 14px;
       color: var(--ink);
-      line-height: 1.4
+      line-height: 1.45
     }
 
     .links-group {
@@ -1146,121 +1257,322 @@
       color: var(--ink)
     }
 
-    /* Layout Halaman Beranda (Home) */
-    .home-container {
-      padding: 4px 0;
+    .team-stat-accent {
+      color: var(--or)
     }
-    .home-breadcrumb {
-      color: var(--or);
-      font-weight: 700;
-      font-size: 13px;
-      letter-spacing: .05em;
-      text-transform: uppercase;
-      margin: 0 0 8px;
+
+    /* Buku Tamu (Kardus 07 · Tim Kami) */
+    .team-guestbook-box {
+      background: #efe3c8;
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-top: 8px
     }
-    .home-title {
+
+    .team-guestbook-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px
+    }
+
+    .inside .team-guestbook-heading,
+    .team-guestbook-heading {
+      margin: 0 0 2px;
       font-family: var(--f1);
-      font-size: clamp(30px, 4.8vw, 44px);
+      font-size: 17px;
       font-weight: 700;
-      margin: 0 0 12px;
       color: var(--ink);
-      line-height: 1.15;
+      line-height: 1.2
     }
-    .home-title em {
-      font-family: inherit;
+
+    .team-guestbook-sub {
+      margin: 0 !important;
+      font-size: 12.5px;
+      color: var(--gr)
+    }
+
+    .team-gb-refresh {
+      padding: 5px 12px;
+      font-size: 12px
+    }
+
+    .team-gb-refresh:disabled {
+      opacity: .6;
+      cursor: not-allowed
+    }
+
+    .team-gb-form {
+      display: grid;
+      grid-template-columns: minmax(140px, 3fr) minmax(200px, 6fr) auto;
+      gap: 8px;
+      align-items: stretch
+    }
+
+    @media (max-width:680px) {
+      .team-gb-form {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .team-gb-input {
+      background: #faf6ea;
+      border: 2px solid var(--ink);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13.5px
+    }
+
+    .team-gb-submit {
+      border-radius: 10px;
+      padding: 8px 18px;
+      font-size: 13.5px;
+      white-space: nowrap
+    }
+
+    .team-gb-submit:disabled {
+      opacity: .6;
+      cursor: not-allowed
+    }
+
+    .team-gb-feedback {
+      font-size: 12.5px;
+      margin: 8px 0 0 !important
+    }
+
+    .team-gb-success {
+      color: #175e4c;
+      font-weight: 700
+    }
+
+    .team-gb-list-wrap {
+      margin-top: 14px
+    }
+
+    .team-gb-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px
+    }
+
+    @media (max-width:640px) {
+      .team-gb-grid {
+        grid-template-columns: 1fr
+      }
+    }
+
+    .team-gb-item {
+      background: #faf6ea;
+      border: 1.5px solid var(--ink);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px
+    }
+
+    .team-gb-item-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px
+    }
+
+    .team-gb-author {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      word-break: break-word
+    }
+
+    .team-gb-time {
+      font-size: 11.5px;
+      color: var(--gr);
+      white-space: nowrap;
+      flex-shrink: 0
+    }
+
+    .team-gb-text {
+      margin: 0 !important;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: #2d2820;
+      word-break: break-word
+    }
+
+    .team-gb-state {
+      margin: 0 !important;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1.5px dashed rgba(27, 24, 19, .4);
+      background: rgba(250, 246, 234, .65);
+      color: var(--gr);
+      font-size: 13px;
+      text-align: center
+    }
+
+    .team-gb-error-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #a30000;
+      background: #fff3f0;
+      color: #a30000;
+      font-size: 13px;
+      font-weight: 600
+    }
+
+    /* Layout Halaman Beranda (Home — Centered Editorial Simetris) */
+    .home-container {
+      max-width: 960px;
+      min-height: calc(100% - 28px);
+      margin: 0 auto;
+      padding: 12px 0 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 30px;
+    }
+
+    .home-hero {
+      max-width: 660px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .in h2.home-title,
+    .inside h2.home-title {
+      font-family: var(--f1);
+      font-size: clamp(34px, 4.8vw, 54px);
+      font-weight: 700;
+      margin: 0;
+      color: var(--ink);
+      line-height: 1.08;
+    }
+
+    .in h2.home-title em,
+    .inside h2.home-title em {
+      font-family: var(--f3);
       font-style: italic;
-      color: var(--or);
+      font-weight: 400;
+      font-size: 1.12em;
+      color: var(--ord);
     }
-    .home-tagline {
-      font-size: 15px;
-      color: var(--ink);
-      line-height: 1.5;
-      margin: 0 0 20px;
-      max-width: 650px;
+
+    .in p.home-tagline {
+      font-size: 15.5px;
+      color: #2c261c;
+      line-height: 1.55;
+      margin: 0;
+      max-width: 520px;
     }
-    .home-actions {
-      margin-bottom: 24px;
-    }
+
     .home-buttons-row {
       display: flex;
-      gap: 12px;
+      gap: 14px;
       align-items: center;
-      margin-bottom: 8px;
+      justify-content: center;
       flex-wrap: wrap;
+      padding-top: 6px;
     }
+
     .home-btn-primary {
       background: #1b1813;
       color: #faf6ea;
       border: 1.5px solid #1b1813;
       border-radius: 99px;
-      padding: 10px 24px;
+      padding: 12px 28px;
       font-weight: 700;
       font-size: 14px;
       cursor: pointer;
-      transition: background .15s ease, transform .15s ease;
+      box-shadow: 0 8px 18px rgba(27, 24, 19, .22);
+      transition: background .18s ease, transform .18s ease, box-shadow .18s ease;
     }
+
     .home-btn-primary:hover {
       background: #332f27;
-      transform: translateY(-1px);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(27, 24, 19, .28);
     }
+
     .home-btn-secondary {
-      background: #efe3c8;
+      background: #F1E8D0;
       color: var(--ink);
       border: 1.5px solid #1b1813;
       border-radius: 99px;
-      padding: 10px 24px;
+      padding: 12px 28px;
       font-weight: 700;
       font-size: 14px;
       cursor: pointer;
-      transition: background .15s ease, transform .15s ease;
+      transition: background .18s ease, transform .18s ease;
     }
+
     .home-btn-secondary:hover {
-      background: #e2d2b2;
-      transform: translateY(-1px);
-    }
-    .home-actions-hint {
-      display: flex;
-      gap: 16px;
-      font-size: 12.5px;
-      color: var(--gr);
-      flex-wrap: wrap;
-      align-items: center;
-    }
-    .home-section-title {
-      font-weight: 700;
-      font-size: 14.5px;
-      color: var(--ink);
-      margin-bottom: 12px;
-    }
-    .home-members-row {
-      display: flex;
-      gap: 20px;
-      align-items: flex-start;
-      margin-bottom: 24px;
-      flex-wrap: wrap;
-    }
-    .home-member-btn {
-      background: none;
-      border: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      text-decoration: none;
-      color: inherit;
-      font: inherit;
-      transition: transform .15s ease;
-    }
-    .home-member-btn:hover {
+      background: #faf4e3;
       transform: translateY(-2px);
     }
+
+    .home-members-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 767px) {
+      .home-members-grid {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+        gap: 12px;
+      }
+    }
+
+    .home-member-card {
+      background: #F1E8D0;
+      border: 1px solid rgba(160, 122, 69, .42);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      text-align: left;
+      cursor: pointer;
+      color: var(--ink);
+      font: inherit;
+      box-shadow: 0 10px 24px rgba(80, 50, 20, .18);
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+
+    .home-member-card:hover {
+      transform: translateY(-3px);
+      background: #faf4e3;
+      box-shadow: 0 14px 28px rgba(80, 50, 20, .25);
+    }
+
+    .home-member-card:focus-visible {
+      outline: 3px solid #b8440f;
+      outline-offset: 3px;
+      box-shadow: 0 10px 24px rgba(80, 50, 20, .22);
+    }
+
     .home-member-circle {
-      width: 54px;
-      height: 54px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
-      border: 1.5px solid var(--ink);
+      border: 2px solid var(--ink);
       background: #e0dacf;
       display: flex;
       align-items: center;
@@ -1270,48 +1582,80 @@
       font-size: 18px;
       color: var(--ink);
       letter-spacing: .04em;
+      overflow: hidden;
+      flex-shrink: 0;
     }
+
+    .home-member-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 20%;
+      display: block;
+    }
+
+    .home-member-info {
+      min-width: 0;
+      flex: 1;
+    }
+
     .home-member-name {
-      font-size: 13px;
-      font-weight: 600;
+      font-size: 15px;
+      font-weight: 800;
       color: var(--ink);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .home-stats-grid {
+
+    .home-member-role {
+      font-size: 13px;
+      color: var(--gr);
+      line-height: 1.35;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .home-stats-ribbon {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      background: #F1E8D0;
+      border: 1px solid rgba(160, 122, 69, .42);
+      border-radius: 16px;
+      padding: 22px 20px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-bottom: 8px;
+      box-shadow: 0 10px 24px rgba(80, 50, 20, .18);
     }
-    @media (max-width: 600px) {
-      .home-stats-grid {
-        grid-template-columns: 1fr;
-        gap: 10px;
-      }
+
+    .home-stat-item {
+      padding: 0 14px;
+      text-align: center;
     }
-    .home-stat-card {
-      background: #efe3c8;
-      border: 1.5px solid #a89476;
-      border-radius: 12px;
-      padding: 16px 20px;
-      text-align: left;
+
+    .home-stat-item + .home-stat-item {
+      border-left: 1px solid rgba(160, 122, 69, .35);
     }
+
     .home-stat-number {
       font-family: var(--f1);
-      font-size: clamp(30px, 4.5vw, 40px);
+      font-size: clamp(30px, 4vw, 40px);
       font-weight: 800;
       line-height: 1;
       color: var(--ink);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
+
     .home-stat-name {
-      font-size: 14.5px;
-      font-weight: 500;
-      color: var(--ink);
-    }
-    .home-stats-hint {
-      font-size: 12.5px;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .1em;
       color: var(--gr);
-      line-height: 1.4;
     }
 
     .team-top-btn {
@@ -1661,8 +2005,10 @@
           name: "Rama Dwi Prasetya",
           role: "Web & Full-Stack Developer",
           photo: "asset/PasFoto_Rama.png",
+          photoFocus: "50% 20%",
           bio: "Mahasiswa aktif semester 7 Program Studi Sistem Informasi di Telkom University Kampus Jakarta. Saya memiliki rasa ingin tahu yang tinggi serta semangat belajar yang kuat terhadap perkembangan teknologi informasi. Dengan sikap disiplin, tanggung jawab, dan kemampuan komunikasi yang baik, saya mampu bekerja secara efektif, baik dalam tim maupun secara mandiri. Saya juga memiliki ketertarikan besar dalam pengembangan sistem berbasis web, analisis data, serta manajemen proyek teknologi informasi. Selain itu, saya berkomitmen untuk terus mengasah keterampilan teknis, memperluas wawasan, dan meningkatkan kemampuan berpikir kritis guna mempersiapkan diri menghadapi tantangan dunia kerja yang dinamis dan kompetitif di era digital.",
           education: "S1 Sistem Informasi (102042300142), Telkom University Kampus Jakarta",
+          educationShort: "S1 Sistem Informasi · Telkom University Jakarta",
           links: { linkedin: "https://www.linkedin.com/in/ramadwiprstya/", github: "https://github.com/ramadwiprstya" },
           skills: {
             technical: [{ name: "Laravel/PHP", level: 85 }, { name: "MySQL", level: 85 }, { name: "Full-Stack Dev", level: 88 }, { name: "UI/UX Design", level: 80 }],
@@ -1676,30 +2022,73 @@
         {
           id: "m2",
           name: "Flora Syifa",
-          role: "Front-end Developer & UI/UX Designer",
-          photo: "",
-          bio: "Mahasiswi Sistem Informasi Telkom University Jakarta yang berfokus pada perancangan antarmuka, pengalaman pengguna, dan pengembangan front-end.",
-          education: "S1 Sistem Informasi (102042300122), Telkom University Kampus Jakarta",
+          role: "System Analyst & Business Process Analyst",
+          photo: "asset/PasFoto_Flora.jpg",
+          photoFocus: "50% 20%",
+          bio: "Sebagai mahasiswa Sistem Informasi, saya memiliki kemampuan analitis yang baik, cepat belajar, mudah beradaptasi, serta mampu bekerja secara terstruktur dan kolaboratif. Saya juga memiliki ketertarikan khusus pada bidang analisis sistem, pemodelan proses bisnis, dan perancangan solusi teknologi, yang berkembang melalui pengalaman mendampingi praktikum terkait Pemodelan Proses Bisnis serta Analisis dan Perancangan Sistem Informasi.",
+          education: "S1 Sistem Informasi (102042300122), Telkom University Kampus Jakarta · IPK 3.8",
+          educationShort: "S1 Sistem Informasi · Telkom University Jakarta",
           links: { linkedin: "https://linkedin.com/", github: "https://github.com/florasyifa9", instagram: "https://instagram.com/" },
           skills: {
-            technical: [],
-            soft: [{ name: "Komunikasi", level: 88 }, { name: "Kreativitas", level: 85 }, { name: "Manajemen Waktu", level: 82 }]
+            technical: [
+              { name: "System Analysis", level: 90 },
+              { name: "Business Process Modeling (BPMN)", level: 90 },
+              { name: "Systems Design (Visual Paradigm)", level: 88 },
+              { name: "Business Process Analysis & Development", level: 86 },
+              { name: "Project Management (MS Project / Jira)", level: 85 },
+              { name: "Data Analysis (Google Colab)", level: 84 },
+              { name: "UI/UX & Collaboration (Figma / Miro)", level: 82 }
+            ],
+            soft: [
+              { name: "Komunikasi", level: 88 },
+              { name: "Kepemimpinan", level: 85 },
+              { name: "Kerja Sama Tim", level: 90 },
+              { name: "Manajemen Waktu", level: 86 },
+              { name: "Visioner", level: 84 },
+              { name: "Pemecahan Masalah", level: 88 }
+            ]
           },
-          experience: []
+          experience: [
+            { type: "magang", period: "Jun–Agu 2026", role: "Intern — Division Construction, Unit New Business Construction (NBC)", institution: "PT Telkom Akses", description: "Melakukan validasi dan verifikasi dokumen proyek konstruksi melalui sistem digital perusahaan, memeriksa kelengkapan data proyek, serta membantu pengolahan dan monitoring administrasi proyek." },
+            { type: "kerja", period: "2026", role: "Asisten Praktikum Manajemen Proyek Sistem Informasi", institution: "Telkom University Jakarta", description: "Mendampingi asistensi tugas besar, membimbing penggunaan Microsoft Project untuk penyusunan timeline, resource, dan project schedule, serta melakukan evaluasi hasil kerja mahasiswa." },
+            { type: "kerja", period: "2026", role: "Asisten Praktikum Rekayasa Proses Bisnis", institution: "Telkom University Jakarta", description: "Mendampingi mahasiswa dalam studi jurnal proses bisnis, analisis proses AS-IS, pengembangan solusi, serta penyusunan diagram proses TO-BE." },
+            { type: "kerja", period: "2025–2026", role: "Asisten Praktikum Analisis Perancangan Sistem Informasi", institution: "Telkom University Jakarta", description: "Membimbing penggunaan Visual Paradigm untuk pembuatan use case diagram, activity diagram, class diagram, dan rancangan sistem, serta menilai laporan praktikum dan UTS." },
+            { type: "kerja", period: "2025–2026", role: "Asisten Praktikum Pemodelan Proses Bisnis", institution: "Telkom University Jakarta", description: "Berkoordinasi dengan dosen pengampu, melakukan penilaian laporan praktikum dan UTS, serta membimbing pembuatan diagram BPMN dan pemodelan proses bisnis menggunakan Visual Paradigm." },
+            { type: "kegiatan", period: "2025", role: "Anggota Divisi Sponsorship — INFORVATION 2025", institution: "Telkom University Jakarta", description: "Mencari dan menghubungi calon sponsor serta menjalin kerja sama dengan berbagai pihak sponsor untuk mendukung kebutuhan kegiatan INFORVATION 2025." },
+            { type: "organisasi", period: "2023–Saat ini", role: "Anggota", institution: "Google Developer Groups On Campus (GDGoC)", description: "Menjadi anggota aktif dalam menghadiri berbagai acara, sesi berbagi, dan kegiatan teknologi yang diselenggarakan GDGoC." }
+          ]
         },
         {
           id: "m3",
           name: "Alvian Yusuf Nawawi",
-          role: "Back-end Developer & System Analyst",
-          photo: "",
-          bio: "Mahasiswa Sistem Informasi Telkom University Jakarta yang berfokus pada arsitektur sistem backend, perancangan basis data, dan integrasi API.",
+          role: "Web Developer & Data Analyst",
+          photo: "asset/PasFoto_Alvian.jpg",
+          photoFocus: "50% 20%",
+          bio: "Mahasiswa Sistem Informasi Telkom University yang semangat tinggi dalam pengembangan diri dan berfokus pada bidang teknologi informasi. Aktif berpartisipasi dalam berbagai kegiatan organisasi yang mendukung kemampuan kerja tim dan komunikasi. Memiliki ketertarikan kuat pada analisis data, pengembangan sistem berbasis website, serta perancangan dan pengembangan aplikasi yang dapat memberikan dampak positif bagi masyarakat. Saya selalu berusaha untuk belajar dan mengaplikasikan teknologi terbaru untuk meningkatkan kemampuan diri, serta siap untuk berkontribusi dalam proyek-proyek yang berkaitan dengan teknologi dan inovasi.",
           education: "S1 Sistem Informasi (102042300129), Telkom University Kampus Jakarta",
+          educationShort: "S1 Sistem Informasi · Telkom University Jakarta",
           links: { linkedin: "https://linkedin.com/", github: "https://github.com/sickpytheprodigy", instagram: "https://instagram.com/" },
           skills: {
-            technical: [],
-            soft: [{ name: "Pemecahan Masalah", level: 88 }, { name: "Kerja Sama", level: 85 }, { name: "Analisis Sistem", level: 84 }]
+            technical: [
+              { name: "Pengembangan Website (HTML, CSS, JS, PHP, Laravel)", level: 88 },
+              { name: "Manajemen Basis Data (MySQL, SQL, phpMyAdmin)", level: 88 },
+              { name: "Analisis Data & Dashboard (Python, Streamlit, Google Colab)", level: 86 },
+              { name: "Pengembangan Perangkat Lunak & Git/GitHub", level: 84 },
+              { name: "Analisis Bisnis & Manajemen Proyek", level: 84 },
+              { name: "Desain UI/UX (Figma, Canva)", level: 82 }
+            ],
+            soft: [
+              { name: "Berpikir Analitis", level: 88 },
+              { name: "Pemecahan Masalah", level: 88 },
+              { name: "Kolaborasi Tim", level: 86 },
+              { name: "Komunikasi", level: 85 },
+              { name: "Manajemen Waktu", level: 84 }
+            ]
           },
-          experience: []
+          experience: [
+            { type: "organisasi", period: "2020–2023", role: "Divisi Logistik", institution: "Kurir Amal", description: "Bertanggung jawab dalam pengelolaan distribusi barang dan koordinasi dengan pihak terkait untuk memastikan kelancaran pengiriman." },
+            { type: "organisasi", period: "2020–2023", role: "Divisi Acara", institution: "Kurir Amal", description: "Berperan dalam merencanakan dan melaksanakan acara organisasi, termasuk pengelolaan anggaran, penyusunan jadwal, dan koordinasi dengan tim acara lainnya." }
+          ]
         }
       ],
       projects: [
@@ -1713,10 +2102,21 @@
         { id: "p8", title: "Business Process Analyst — PT Pegadaian", category: "Business Analysis", description: "Proyek analisis proses bisnis komprehensif pada layanan operasional PT Pegadaian dengan investigasi alur AS-IS, Root Cause Analysis, dan pemodelan TO-BE BPMN 2.0.", techStack: ["BPMN 2.0", "Bizagi", "Draw.io", "Process Modeling", "Gap Analysis"], members: [{ id: "m1", role: "Business Process Analyst" }], gallery: [{ src: "", alt: "BPMN PT Pegadaian" }], demoUrl: "#", repoUrl: "#" },
         { id: "p9", title: "UI/UX Designer — PT Pegadaian", category: "UI/UX Design", description: "Studi kasus perancangan antarmuka dan pengalaman pengguna (UI/UX) untuk aplikasi digital PT Pegadaian, mencakup user journey, wireframing, dan prototipe Figma.", techStack: ["Figma", "UI/UX Research", "Wireframing", "Interactive Prototyping", "Design System"], members: [{ id: "m1", role: "UI/UX Designer" }], gallery: [{ src: "", alt: "UI/UX PT Pegadaian" }], demoUrl: "#", repoUrl: "#" },
         { id: "p10", title: "Enterprise Architecture — PT Graha Kreatif", category: "Enterprise Architecture", description: "Perancangan blueprint Enterprise Architecture untuk PT Graha Kreatif mengadopsi TOGAF ADM, menyelaraskan tujuan strategis bisnis dengan arsitektur TI.", techStack: ["TOGAF ADM", "Enterprise Architecture", "ArchiMate", "Business-IT Alignment"], members: [{ id: "m1", role: "Enterprise Architecture Analyst" }], gallery: [{ src: "", alt: "TOGAF PT Graha Kreatif" }], demoUrl: "#", repoUrl: "#" },
-        { id: "p11", title: "Data Analyst — Dataset Toko Retail", category: "Data Analytics", description: "Analisis data transaksi penjualan pada toko ritel untuk menggali pola belanja pelanggan, mengidentifikasi produk unggulan, dan memvisualisasikan tren penjualan.", techStack: ["Python", "Pandas", "SQL", "Data Cleaning", "Data Visualization"], members: [{ id: "m1", role: "Data Analyst" }], gallery: [{ src: "", alt: "Data Analyst Retail Dashboard" }], demoUrl: "#", repoUrl: "#" }
+        { id: "p11", title: "Data Analyst — Dataset Toko Retail", category: "Data Analytics", description: "Analisis data transaksi penjualan pada toko ritel untuk menggali pola belanja pelanggan, mengidentifikasi produk unggulan, dan memvisualisasikan tren penjualan.", techStack: ["Python", "Pandas", "SQL", "Data Cleaning", "Data Visualization"], members: [{ id: "m1", role: "Data Analyst" }], gallery: [{ src: "", alt: "Data Analyst Retail Dashboard" }], demoUrl: "#", repoUrl: "#" },
+        { id: "p12", title: "Validasi & Monitoring Proyek Konstruksi — PT Telkom Akses (NBC)", category: "Project Management", description: "Validasi dan verifikasi dokumen proyek konstruksi pada sistem digital PT Telkom Akses (Division Construction, Unit New Business Construction), mencakup pemeriksaan kesesuaian data dan monitoring administrasi proyek.", techStack: ["Microsoft Office", "Data Analysis", "Project Management", "Document Verification"], members: [{ id: "m2", role: "Construction Project Intern" }], gallery: [{ src: "", alt: "Monitoring Proyek Konstruksi PT Telkom Akses" }], demoUrl: "#", repoUrl: "#" },
+        { id: "p13", title: "Pemodelan & Rekayasa Proses Bisnis (AS-IS ke TO-BE BPMN)", category: "Business Analysis", description: "Pemodelan proses bisnis dengan notasi BPMN serta analisis proses AS-IS dan perancangan diagram proses bisnis TO-BE berbasis studi jurnal menggunakan Visual Paradigm dan Miro.", techStack: ["BPMN 2.0", "Visual Paradigm", "Miro", "Business Process Analysis"], members: [{ id: "m2", role: "Business Process Modeling Assistant" }], gallery: [{ src: "", alt: "Diagram BPMN AS-IS dan TO-BE" }], demoUrl: "#", repoUrl: "#" },
+        { id: "p14", title: "Analisis & Perancangan Sistem Informasi (UML Blueprint)", category: "System Analysis", description: "Perancangan dokumentasi dan arsitektur sistem informasi meliputi Use Case Diagram, Activity Diagram, Class Diagram, serta prototipe rancangan sistem menggunakan Visual Paradigm dan Figma.", techStack: ["Visual Paradigm", "UML", "System Analysis", "Figma"], members: [{ id: "m2", role: "System Analyst Assistant" }], gallery: [{ src: "", alt: "Blueprint UML Analisis Sistem" }], demoUrl: "#", repoUrl: "#" },
+        { id: "p15", title: "Perencanaan & Penjadwalan Manajemen Proyek SI", category: "Project Management", description: "Penyusunan timeline proyek, alokasi sumber daya (resource), project schedule, serta pelacakan progres tugas besar sistem informasi menggunakan Microsoft Project dan Jira.", techStack: ["Microsoft Project", "Jira", "Project Management", "Miro"], members: [{ id: "m2", role: "Project Management Assistant" }], gallery: [{ src: "", alt: "Timeline dan Schedule Microsoft Project" }], demoUrl: "#", repoUrl: "#" },
+        { id: "p16", title: "Sistem Informasi Berbasis Web (Laravel & MySQL)", category: "Web Development", description: "Perancangan dan pengembangan aplikasi sistem informasi berbasis website dengan manajemen basis data relasional menggunakan PHP, Laravel, HTML, CSS, JavaScript, MySQL, phpMyAdmin, dan XAMPP.", techStack: ["Laravel", "PHP", "MySQL", "JavaScript", "HTML5", "CSS3"], members: [{ id: "m3", role: "Web Developer" }], gallery: [{ src: "", alt: "Sistem Informasi Berbasis Web Laravel" }], demoUrl: "#", repoUrl: "#" },
+        { id: "p17", title: "Dashboard Analisis Data Interaktif (Python & Streamlit)", category: "Data Analytics", description: "Pengolahan, analisis data, dan pengembangan dashboard visualisasi interaktif berbasis web untuk mendukung analisis bisnis menggunakan Python, Streamlit, Google Colab, dan SQL.", techStack: ["Python", "Streamlit", "Google Colab", "SQL", "Data Visualization"], members: [{ id: "m3", role: "Data & Dashboard Developer" }], gallery: [{ src: "", alt: "Dashboard Analisis Data Streamlit" }], demoUrl: "#", repoUrl: "#" },
+        { id: "p18", title: "Desain UI/UX & Analisis Bisnis Aplikasi", category: "UI/UX Design", description: "Analisis kebutuhan bisnis, perancangan alur antarmuka, dan pembuatan prototipe desain aplikasi yang kolaboratif menggunakan Figma, Canva, dan Google Workspace.", techStack: ["Figma", "Canva", "UI/UX Research", "Business Process Analysis"], members: [{ id: "m3", role: "UI/UX & Business Analyst" }], gallery: [{ src: "", alt: "Desain UI/UX Aplikasi Figma" }], demoUrl: "#", repoUrl: "#" }
       ],
       certificates: [
-        { memberId: "m1", title: "Kualifikasi II Rekayasa Perangkat Lunak", issuer: "BNSP (Badan Nasional Sertifikasi Profesi)", year: 2023, verifyUrl: "https://ramadwiprstya.vercel.app/" }
+        { memberId: "m1", title: "Kualifikasi II Rekayasa Perangkat Lunak", issuer: "BNSP (Badan Nasional Sertifikasi Profesi)", year: 2023, verifyUrl: "https://ramadwiprstya.vercel.app/" },
+        { memberId: "m2", title: "Information Technology Specialist - Data Analytics", issuer: "Certiport", year: 2026, verifyUrl: "" },
+        { memberId: "m2", title: "SAP - HR050", issuer: "SAP University Alliances", year: 2025, verifyUrl: "" },
+        { memberId: "m2", title: "SAP01 SCM500", issuer: "SAP University Alliances", year: 2024, verifyUrl: "" },
+        { memberId: "m2", title: "SAP01 Fundamental", issuer: "SAP University Alliances", year: 2023, verifyUrl: "" }
       ]
     };
 
@@ -1725,17 +2125,20 @@
     const STATS = [[P.length, 'Proyek'], [M.length, 'Anggota'], [uniqTech.length, 'Teknologi']];
 
     /* ================= 02 KARDUS & STATE ================= */
+    // pos: [colOffset, row (0=belakang,1=depan), rx, ry, rz, dyH]
     const BX = [
-      ['home', 'BERANDA|', 'o', 'TIM', [.48, .66, -14, -24, 6], 'Beranda'],
-      ['about', 'TENTANG|KAMI', 'w', '02', [.13, .86, -16, 28, 16], 'Tentang'],
-      ['skills', 'KEAH|LIAN', 'o', '03', [.36, .90, -12, -20, -10], 'Keahlian'],
-      ['exp', 'PENGA|LAMAN', 'w', '04', [.60, .88, -14, 24, 12], 'Pengalaman'],
-      ['port', 'PORTO|FOLIO', 'o', '05', [.86, .86, -16, -30, -14], 'Portofolio'],
-      ['contact', 'KONTAK|', 'w', '06', [.25, .68, -14, 30, -12], 'Kontak'],
-      ['team', 'TIM|KAMI', 'o', '07', [.73, .68, -14, -26, 16], 'Tim Kami']
+      ['home', 'BERANDA|', 'o', 'TIM', [0.00, 0, -10, -10, -4, -0.01], 'Beranda'],
+      ['about', 'TENTANG|KAMI', 'w', '02', [-1.50, 1, -10, 14, -5, -0.04], 'Tentang'],
+      ['skills', 'KEAHLIAN|', 'o', '03', [-0.50, 1, -10, -9, 4, -0.01], 'Keahlian'],
+      ['exp', 'PENGA|LAMAN', 'w', '04', [0.50, 1, -10, 10, -4, 0.02], 'Pengalaman'],
+      ['port', 'PORTO|FOLIO', 'o', '05', [1.50, 1, -10, -14, 5, 0.05], 'Portofolio'],
+      ['contact', 'KONTAK|', 'w', '06', [-1.00, 0, -10, 14, 5, -0.04], 'Kontak'],
+      ['team', 'TIM|KAMI', 'o', '07', [1.00, 0, -10, -14, -6, 0.02], 'Tim Kami']
     ];
 
     const S = { sm: 'all', sc: 'all', em: 'all', et: 'all', pc: 'all', pt: 'all', pm: 'all', ab: null, pd: null };
+    const GUESTBOOK_API_URL = 'https://6b22418e41ba3cb43e90395e.mockapi.io/guestbook';
+    const GB = { entries: [], loading: true, error: '' };
     const $ = (s, r = document) => r.querySelector(s);
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const RM = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -1782,50 +2185,53 @@
         const pc = String(P.length).padStart(2, '0');
         const mc = String(M.length).padStart(2, '0');
         const tc = String(uniqTech.length).padStart(2, '0');
-        return `<div class="home-container">
-          <p class="home-breadcrumb">01 / Beranda</p>
-          <h2 class="home-title" tabindex="-1">Halo, kami <em>${esc(T.name)}</em>.</h2>
-          <p class="home-tagline">${esc(T.tagline)}</p>
-          <div class="home-actions">
+        const shortRoles = { m1: 'Web & Full-Stack Dev', m2: 'System & BPM Analyst', m3: 'Web Dev & Data Analyst' };
+        return `<p class="kick">01 / Beranda</p>
+        <div class="home-container">
+          <div class="home-hero">
+            <h2 class="home-title" tabindex="-1">Halo, kami <em>${esc(T.name)}</em>.</h2>
+            <p class="home-tagline">${esc(T.tagline)}</p>
             <div class="home-buttons-row">
-              <button type="button" class="home-btn-primary" data-act="go" data-v="4">Lihat Portofolio</button>
+              <button type="button" class="home-btn-primary" data-act="go" data-v="4">Lihat Portofolio →</button>
               <button type="button" class="home-btn-secondary" data-act="go" data-v="5">Hubungi Kami</button>
             </div>
           </div>
-          <div class="home-section-title">Anggota</div>
-          <div class="home-members-row">
+          <div class="home-members-grid">
             ${M.map(m => {
-              const init = m.name.split(' ').map(w => w[0]).slice(0, 2).join('');
-              return `
-              <button type="button" class="home-member-btn" data-act="mem" data-v="${m.id}" title="Lihat profil [${esc(m.name)}]">
-                <div class="home-member-circle">${init}</div>
-                <div class="home-member-name">[${esc(m.name.split(' ')[0])}]</div>
+          const init = m.name.split(' ').filter(Boolean).map(w => w[0]).slice(0, 2).join('');
+          return `
+              <button type="button" class="home-member-card" data-act="mem" data-v="${m.id}" title="Lihat profil ${esc(m.name)}">
+                <div class="home-member-circle">${m.photo ? `<img src="${esc(m.photo)}" alt="Foto ${esc(m.name)}" width="56" height="56" loading="lazy" decoding="async" style="object-position:${esc(m.photoFocus || '50% 20%')}">` : init}</div>
+                <div class="home-member-info">
+                  <div class="home-member-name">${esc(m.name)}</div>
+                  <div class="home-member-role">${esc(shortRoles[m.id] || m.role)}</div>
+                </div>
               </button>
             `;
-            }).join('')}
+        }).join('')}
           </div>
-          <div class="home-section-title">Statistik ringkas</div>
-          <div class="home-stats-grid">
-            <div class="home-stat-card">
+          <div class="home-stats-ribbon">
+            <div class="home-stat-item">
               <div class="home-stat-number cu" data-n="${P.length}">${pc}</div>
               <div class="home-stat-name">Proyek</div>
             </div>
-            <div class="home-stat-card">
+            <div class="home-stat-item">
               <div class="home-stat-number cu" data-n="${M.length}">${mc}</div>
               <div class="home-stat-name">Anggota</div>
             </div>
-            <div class="home-stat-card">
+            <div class="home-stat-item">
               <div class="home-stat-number cu" data-n="${uniqTech.length}">${tc}</div>
               <div class="home-stat-name">Teknologi</div>
             </div>
           </div>
-          <div class="home-stats-hint">Animasi count-up; dimatikan bila prefers-reduced-motion.</div>
         </div>`;
       },
 
       about: () => {
+        const getInitials = (name) => name.split(' ').filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase();
         if (S.ab) {
           const m = mem(S.ab), ps = P.filter(p => p.members.some(x => x.id === m.id));
+          const focus = m.photoFocus || '50% 20%';
           return `<div class="member-detail-container">
         <div class="detail-breadcrumb" role="navigation" aria-label="Breadcrumb">
           <button type="button" class="breadcrumb-btn" data-act="mem" data-v="">02 / ABOUT</button>
@@ -1836,54 +2242,68 @@
         <button class="btn-back-pill" type="button" data-act="mem" data-v="">← Kembali</button>
         <div class="detail-layout">
           <div class="detail-left-col">
-            <div class="detail-photo-box">${m.photo ? `<img src="${esc(m.photo)}" alt="${esc(m.name)}" loading="lazy">` : `<span>foto</span>`}</div>
-            <div class="detail-section">
-              <div class="detail-section-title">Ringkasan skill</div>
-              <div class="chips-group">${m.skills.technical.length > 0 ? m.skills.technical.map(s => `<span class="pill-chip">[${esc(s.name)}]</span>`).join('') : '<span class="pill-chip muted">[Belum ada skill]</span>'}</div>
-            </div>
-            <div class="detail-section">
-              <div class="detail-section-title">Ringkasan proyek</div>
-              <div class="chips-group">${ps.length > 0 ? ps.map(p => `<button type="button" class="pill-chip btn-chip" data-act="proj" data-v="${p.id}" title="Buka proyek ${esc(p.title)}">[${esc(p.title)}]</button>`).join('') : '<span class="pill-chip muted">[Belum ada proyek]</span>'}</div>
-            </div>
+            <div class="detail-photo-box${m.photo ? ' has-photo' : ' is-placeholder'}">${m.photo
+              ? `<img src="${esc(m.photo)}" alt="Foto ${esc(m.name)}" width="900" height="1200" loading="lazy" decoding="async" data-focus="${esc(focus)}" style="object-position:${esc(focus)}">`
+              : `<div class="photo-placeholder-inner" aria-label="Foto ${esc(m.name)} belum tersedia"><span class="photo-placeholder-initials">${esc(getInitials(m.name))}</span><span class="photo-placeholder-caption">Foto belum tersedia</span></div>`}</div>
           </div>
           <div class="detail-right-col">
-            <h3 class="member-detail-name">[${esc(m.name)}]</h3>
-            <div class="member-detail-role">[${esc(m.role)}]</div>
+            <div>
+              <h3 class="member-detail-name">${esc(m.name)}</h3>
+              <div class="member-detail-role">${esc(m.role)}</div>
+            </div>
             <div class="detail-section">
               <div class="detail-section-title">Bio lengkap</div>
               <p class="member-detail-bio">${esc(m.bio)}</p>
             </div>
             <div class="detail-section">
               <div class="detail-section-title">Pendidikan</div>
-              <div class="member-detail-edu">[${esc(m.education)}]</div>
+              <div class="member-detail-edu">${esc(m.education)}</div>
             </div>
             <div class="detail-section">
               <div class="detail-section-title">Tautan</div>
               <div class="links-group">
-                ${m.links.linkedin ? `<a href="${esc(m.links.linkedin)}" target="_blank" rel="noopener noreferrer" class="link-pill-btn">LinkedIn ↗</a>` : ''}
-                ${m.links.github ? `<a href="${esc(m.links.github)}" target="_blank" rel="noopener noreferrer" class="link-pill-btn">GitHub ↗</a>` : ''}
-                ${m.links.instagram || m.links.website ? `<a href="${esc(m.links.instagram || m.links.website)}" target="_blank" rel="noopener noreferrer" class="link-pill-btn">Instagram ↗</a>` : ''}
+                ${m.links.linkedin ? `<a href="${esc(m.links.linkedin)}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn ${esc(m.name)}" class="link-pill-btn">LinkedIn ↗</a>` : ''}
+                ${m.links.github ? `<a href="${esc(m.links.github)}" target="_blank" rel="noopener noreferrer" aria-label="GitHub ${esc(m.name)}" class="link-pill-btn">GitHub ↗</a>` : ''}
+                ${m.links.instagram || m.links.website ? `<a href="${esc(m.links.instagram || m.links.website)}" target="_blank" rel="noopener noreferrer" aria-label="Instagram ${esc(m.name)}" class="link-pill-btn">Instagram ↗</a>` : ''}
               </div>
+            </div>
+            <div class="detail-section">
+              <div class="detail-section-title">Ringkasan skill</div>
+              <div class="chips-group">${m.skills.technical.length > 0 ? m.skills.technical.map(s => `<span class="pill-chip">${esc(s.name)}</span>`).join('') : '<span class="pill-chip muted">Belum ada skill</span>'}</div>
+            </div>
+            <div class="detail-section">
+              <div class="detail-section-title">Ringkasan proyek</div>
+              <div class="chips-group">${ps.length > 0 ? ps.map(p => `<button type="button" class="pill-chip btn-chip" data-act="proj" data-v="${p.id}" title="Buka proyek ${esc(p.title)}">${esc(p.title)}</button>`).join('') : '<span class="pill-chip muted">Belum ada proyek</span>'}</div>
             </div>
           </div>
         </div>
       </div>`;
         }
-        return `<h2 tabindex="-1" style="margin-bottom:4px">Kenali <em>timnya</em>.</h2>
-    <p style="color:var(--gr);margin:0 0 16px;font-size:14px">Klik kartu anggota → panel detail anggota.</p>
-    <div class="team-grid">${M.map(m => `
-      <button class="member-card" data-act="mem" data-v="${m.id}">
-        <div class="member-photo-box">${m.photo ? `<img src="${esc(m.photo)}" alt="${esc(m.name)}" loading="lazy">` : `<span>foto</span>`}</div>
-        <div class="member-name">${esc(m.name)}</div>
-        <div class="member-role">${esc(m.role)}</div>
-        <div class="member-edu">${esc(m.education)}</div>
-        <div class="member-social-circles">
-          <span class="social-circle" title="LinkedIn"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2"/></svg></span>
-          <span class="social-circle" title="GitHub"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2"/></svg></span>
-          <span class="social-circle" title="Instagram / Web"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3"/></svg></span>
+        return `<p class="kick">02 / About</p>
+    <h2 tabindex="-1" style="margin-bottom:4px">Kenali <em>timnya</em>.</h2>
+    <p style="color:var(--gr);margin:0 0 20px;font-size:14px">Klik kartu anggota → panel detail anggota.</p>
+    <div class="team-grid">${M.map(m => {
+          const focus = m.photoFocus || '50% 20%';
+          const shortEdu = m.educationShort || 'S1 Sistem Informasi · Telkom University Jakarta';
+          const instaUrl = m.links.instagram || m.links.website;
+          return `
+      <article class="member-card" role="button" tabindex="0" aria-label="Lihat detail anggota ${esc(m.name)}" data-act="mem" data-v="${m.id}">
+        <div class="member-photo-box${m.photo ? ' has-photo' : ' is-placeholder'}">${m.photo
+              ? `<img src="${esc(m.photo)}" alt="Foto ${esc(m.name)}" width="800" height="1000" loading="lazy" decoding="async" data-focus="${esc(focus)}" style="object-position:${esc(focus)}">`
+              : `<div class="photo-placeholder-inner" aria-label="Foto ${esc(m.name)} belum tersedia"><span class="photo-placeholder-initials">${esc(getInitials(m.name))}</span><span class="photo-placeholder-caption">Foto belum tersedia</span></div>`}</div>
+        <div class="member-card-body">
+          <h3 class="member-name">${esc(m.name)}</h3>
+          <div class="member-role">${esc(m.role)}</div>
+          <div class="member-edu">${esc(shortEdu)}</div>
+          <div class="member-social-circles">
+            ${m.links.linkedin ? `<a class="social-circle" href="${esc(m.links.linkedin)}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn ${esc(m.name)}" title="LinkedIn ${esc(m.name)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2"/></svg></a>` : ''}
+            ${m.links.github ? `<a class="social-circle" href="${esc(m.links.github)}" target="_blank" rel="noopener noreferrer" aria-label="GitHub ${esc(m.name)}" title="GitHub ${esc(m.name)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.1-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2"/></svg></a>` : ''}
+            ${instaUrl ? `<a class="social-circle" href="${esc(instaUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Instagram ${esc(m.name)}" title="Instagram ${esc(m.name)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3"/></svg></a>` : ''}
+          </div>
         </div>
-      </button>
-    `).join('')}</div>`;
+      </article>
+    `;
+        }).join('')}</div>`;
       },
 
       skills: () => {
@@ -1898,7 +2318,7 @@
         const ce = DATA.certificates.filter(c => S.em === 'all' || c.memberId === S.em);
         return `${H('Pengalaman', 'Jejak', 'perjalanan', '.')}${chips('em', mOpts, S.em)}${chips('et', [['all', 'Semua jenis'], ...TY.map(t => [t, t])], S.et)}
     <div class="tl">${it.map(e => `<div><span class="ty ${e.type}">${e.type}</span> ${esc(e.period)}<br><b>${esc(e.role)}</b>, ${esc(e.institution)} (${esc(e.m.name.split(' ')[0])})<br>${esc(e.description)}</div>`).join('') || '<p>Tidak ada pengalaman yang cocok.</p>'}</div>
-    <h3>Sertifikasi</h3><div class="grid">${ce.map(c => `<div class="card"><b>${esc(c.title)}</b>${esc(c.issuer)}, ${c.year}<br>${esc(mem(c.memberId).name)}<br><a href="${esc(c.verifyUrl)}" target="_blank" rel="noopener noreferrer">Verifikasi ↗</a></div>`).join('')}</div>`;
+    <h3>Sertifikasi</h3><div class="grid">${ce.map(c => `<div class="card"><b>${esc(c.title)}</b>${esc(c.issuer)}, ${c.year}<br>${esc(mem(c.memberId).name)}${c.verifyUrl ? `<br><a href="${esc(c.verifyUrl)}" target="_blank" rel="noopener noreferrer">Verifikasi ↗</a>` : ''}</div>`).join('')}</div>`;
       },
 
       port: () => {
@@ -1924,8 +2344,11 @@
       team: () => {
         const pc = String(P.length).padStart(2, '0');
         const mc = String(M.length).padStart(2, '0');
-        const tc = String(uniqTech.length).padStart(2, '0');
+        const gc = GB.loading && GB.entries.length === 0
+          ? '—'
+          : String(GB.entries.length).padStart(2, '0');
         return `<div class="team-closure-container">
+      <p class="kick">07 / Tim Kami</p>
       <h2 class="team-title" tabindex="-1">Terima kasih sudah <em>mampir</em>.</h2>
       <div class="team-section-label">Tautan cepat ke semua kardus</div>
       <div class="team-fast-links">
@@ -1941,7 +2364,7 @@
           <button type="button" class="team-pill-btn" data-act="go" data-v="6">07 THE TEAM</button>
         </div>
       </div>
-      <div class="team-section-label" style="margin-top:24px">Ringkasan statistik</div>
+      <div class="team-section-label" style="margin-top:20px">Ringkasan statistik</div>
       <div class="team-stats-grid">
         <div class="team-stat-card">
           <div class="team-stat-number cu" data-n="${P.length}">${pc}</div>
@@ -1952,10 +2375,28 @@
           <div class="team-stat-name">Anggota</div>
         </div>
         <div class="team-stat-card">
-          <div class="team-stat-number cu" data-n="${uniqTech.length}">${tc}</div>
-          <div class="team-stat-name">Teknologi</div>
+          <div class="team-stat-number team-stat-accent" id="gb-count">${gc}</div>
+          <div class="team-stat-name">Jejak Tamu</div>
         </div>
       </div>
+      <section class="team-guestbook-box" aria-labelledby="gb-heading">
+        <div class="team-guestbook-header">
+          <div>
+            <h3 id="gb-heading" class="team-guestbook-heading">Tinggalkan Jejak di Kardus Penutup</h3>
+            <p class="team-guestbook-sub">Pesan tersimpan secara langsung melalui MockAPI.</p>
+          </div>
+          <button type="button" class="team-pill-btn team-gb-refresh" id="gb-refresh" data-act="gbRefresh">↻ Muat ulang</button>
+        </div>
+        <form id="gb-form" class="team-gb-form" novalidate>
+          <input type="text" name="name" placeholder="Nama kamu..." aria-label="Nama pengunjung" maxlength="60" class="team-gb-input team-gb-name">
+          <input type="text" name="message" placeholder="Tulis kesan singkat tentang portofolio ini..." aria-label="Kesan singkat pengunjung" maxlength="280" class="team-gb-input team-gb-msg">
+          <button type="submit" id="gb-submit" class="btn team-gb-submit">Kirim Jejak</button>
+        </form>
+        <p id="gb-feedback" class="team-gb-feedback" role="status" aria-live="polite" hidden></p>
+        <div id="gb-list" class="team-gb-list-wrap" aria-live="polite">
+          <p class="team-gb-state">Memuat jejak pengunjung...</p>
+        </div>
+      </section>
     </div>`;
       }
     };
@@ -1972,11 +2413,12 @@
       el.className = `box ${b[2]} pile`;
       el.id = 'b' + i;
       const [l1, l2] = b[1].split('|');
+      const titleHtml = l2 ? `${l1}<br>${l2}` : l1;
       el.innerHTML = `<div class="f bt"></div><div class="f wall"><div class="in" id="in-${b[0]}" tabindex="0" inert></div></div>
    <div class="f side l"><i class="in2"></i></div><div class="f side r"><i class="in2"></i></div>
    <div class="f tp pf"><i class="in2"></i><i class="tape"></i><i class="bl" style="left:8%;top:12%;background:#ffa6d0"></i><i class="bl" style="left:70%;top:14%;background:#8fd3ff"></i><i class="bl" style="left:12%;top:68%;background:#ffe14d"></i><i class="bl" style="left:44%;top:70%;background:#9fe8c4"></i><i class="bl" style="left:80%;top:66%;background:#c9b3ff"></i></div>
-   <div class="f front"><div class="door dl"><div class="df pf"><div class="t">${l1}<br>${l2 || ''}</div><div class="sm">Sekotak ide berani &amp; keseruan yang serius</div></div><div class="db"></div></div>
-   <div class="door dr"><div class="df pf"><div class="t">${l1}<br>${l2 || ''}</div><i class="face"></i><span class="tg">${b[3]}</span></div><div class="db"></div></div>
+   <div class="f front"><div class="door dl"><div class="df pf"><div class="t">${titleHtml}</div><div class="sm">Sekotak ide berani &amp; keseruan yang serius</div></div><div class="db"></div></div>
+   <div class="door dr"><div class="df pf"><div class="t">${titleHtml}</div><i class="face"></i><span class="tg">${b[3]}</span></div><div class="db"></div></div>
    <button class="hit" data-act="go" data-v="${i}" aria-label="Buka kardus ${esc(b[5])}"></button></div>`;
       st.insertBefore(el, cl);
       boxes.push({ el, x: 0, top: 0, h: 0, w: 0 });
@@ -2156,15 +2598,33 @@
     /* ================= 04 GEOMETRI & CAPIT ================= */
     function geo() {
       const sw = st.clientWidth, sh = st.clientHeight, mob = sw < 768;
-      const W = mob ? Math.min(140, sw * .35) : Math.min(250, Math.max(160, sw * .165));
-      let k = mob ? 2.2 : 1.85;
+      const W = mob
+        ? Math.min(110, Math.max(82, Math.min(sw * .225, sh * .19)))
+        : Math.min(245, Math.max(132, Math.min(sw * .175, sh * .28)));
+      const H = W * (mob ? .66 : .58);
+      const D = W * (mob ? .52 : .50);
+      let k = mob ? 2.8 : 1.95;
       if (W * k > sw - 16) k = (sw - 16) / W;
-      G = { sw, sh, W, H: W * (mob ? .7 : .6), D: W * (mob ? .66 : .62), k };
+      const stepX = mob
+        ? Math.min(W * 1.03, (sw - W * 1.16) / 3)
+        : Math.min(W * 1.08, (sw - W * 1.24) / 3);
+      const pillTop = sh - 40;
+      const frontY = Math.min(sh * .79, pillTop - H * .80);
+      const backY = frontY - H * 1.33;
+      G = { sw, sh, W, H, D, k, stepX, frontY, backY };
+    }
+
+    function pilePos(i) {
+      const [col, row, rx, ry, rz, dyH] = BX[i][4];
+      const x = G.sw * .5 + col * G.stepX;
+      const y = (row === 0 ? G.backY : G.frontY) + dyH * G.H;
+      const z = Math.min(54, Math.max(10, 12 + Math.round(((y - G.backY) / G.H) * 20) + Math.round(col + 2)));
+      return { x, y, rx, ry, rz, z };
     }
 
     function put(i, m, dur) {
-      const b = boxes[i], g = G, p = BX[i][4], lift = m > 0, e = b.el.style;
-      let s = m ? g.k : 1, x = m ? g.sw / 2 : p[0] * g.sw, h = g.H * s, y = m ? 120 + h / 2 : p[1] * g.sh, w = g.W * s, d = g.D * s;
+      const b = boxes[i], g = G, pp = pilePos(i), lift = m > 0, e = b.el.style;
+      let s = m ? g.k : 1, x = m ? g.sw / 2 : pp.x, h = g.H * s, y = m ? 120 + h / 2 : pp.y, w = g.W * s, d = g.D * s;
       if (m === 2) {
         const A = g.sw - (g.sw < 768 ? 16 : 48), B = g.sh - (g.sw < 768 ? 16 : 32);
         d = Math.min(200, A * .15);
@@ -2179,9 +2639,9 @@
       e.setProperty('--D', d + 'px');
       e.left = x + 'px';
       e.top = y + 'px';
-      e.zIndex = lift ? (m === 2 ? 85 : 65) : Math.round(p[1] * 30);
-      e.transform = 'translate(-50%,-50%) ' + (m === 2 ? 'rotateX(0deg) rotateY(0deg) rotateZ(0deg)' : lift ? 'rotateX(-7deg) rotateY(-11deg) rotateZ(0deg)' : `rotateX(${p[2]}deg) rotateY(${p[3]}deg) rotateZ(${p[4]}deg)`);
-      Object.assign(b, { x, top: y - h / 2, h, w, d, rx: (m === 2 ? 0 : lift ? -7 : p[2]), ry: (m === 2 ? 0 : lift ? -11 : p[3]), rz: (m === 2 ? 0 : lift ? 0 : p[4]) });
+      e.zIndex = lift ? (m === 2 ? 85 : 65) : pp.z;
+      e.transform = 'translate(-50%,-50%) ' + (m === 2 ? 'rotateX(0deg) rotateY(0deg) rotateZ(0deg)' : lift ? 'rotateX(-7deg) rotateY(-11deg) rotateZ(0deg)' : `rotateX(${pp.rx}deg) rotateY(${pp.ry}deg) rotateZ(${pp.rz}deg)`);
+      Object.assign(b, { x, top: y - h / 2, h, w, d, rx: (m === 2 ? 0 : lift ? -7 : pp.rx), ry: (m === 2 ? 0 : lift ? -11 : pp.ry), rz: (m === 2 ? 0 : lift ? 0 : pp.rz) });
     }
 
     function claw(x, top, w, h, dur, open) {
@@ -2299,7 +2759,7 @@
         const o = boxes[prev];
         const dl = o.el.querySelector('.dl');
         const dr = o.el.querySelector('.dr');
-        const p = BX[prev][4];
+        const pp = pilePos(prev);
 
         tl.addLabel("lepas")
           .to([dl, dr], {
@@ -2312,21 +2772,21 @@
             $('#in-' + BX[prev][0]).inert = true;
           })
           .to(o.el, {
-            left: p[0] * G.sw,
-            top: p[1] * G.sh,
+            left: pp.x,
+            top: pp.y,
             "--W": G.W + "px",
             "--H": G.H + "px",
             "--D": G.D + "px",
-            rotateX: p[2],
-            rotateY: p[3],
-            rotateZ: p[4],
+            rotateX: pp.rx,
+            rotateY: pp.ry,
+            rotateZ: pp.rz,
             zIndex: 60,
             duration: 0.85,
             ease: "claw"
           })
           .to(cl, {
-            left: p[0] * G.sw,
-            top: (p[1] * G.sh - (G.H / 2) - 46),
+            left: pp.x,
+            top: (pp.y - (G.H / 2) - 46),
             duration: 0.85,
             ease: "claw"
           }, "<")
@@ -2339,7 +2799,7 @@
             duration: 0.24,
             ease: "claw"
           })
-          .set(o.el, { zIndex: Math.round(p[1] * 30) });
+          .set(o.el, { zIndex: pp.z });
       }
 
       // Jika tujuan null (melepas semua)
@@ -2534,8 +2994,7 @@
         o.el.style.zIndex = 60;
         claw(o.x, o.top, o.w, o.h, .85, false);
         await wait(850);
-        const p = BX[cur][4];
-        o.el.style.zIndex = Math.round(p[1] * 30);
+        o.el.style.zIndex = pilePos(cur).z;
         claw(o.x, o.top, o.w, o.h, .24, true);
         await wait(240);
       }
@@ -2625,11 +3084,13 @@
       mem: v => {
         S.ab = v;
         render('about', true);
+        if (v && cur !== 1) select(1);
         $('h2', $('#in-about'))?.focus();
       },
       proj: v => {
         S.pd = v;
         render('port', true);
+        if (cur !== 4) select(4);
         $('h2', $('#in-port'))?.focus();
       },
       back: () => {
@@ -2642,6 +3103,9 @@
       },
       zoom: (v, a) => {
         openLightbox(a.src, a.alt);
+      },
+      gbRefresh: () => {
+        loadGuestbook();
       },
       top: () => {
         if (activeLenis) {
@@ -2675,6 +3139,7 @@
     }
 
     document.addEventListener('click', e => {
+      if (e.target.closest('a.social-circle')) return;
       const a = e.target.closest('[data-act]');
       if (!a || a.tagName === 'SELECT') return;
       ACT[a.dataset.act]?.(a.dataset.v, a, e);
@@ -2691,6 +3156,11 @@
 
     document.addEventListener('keydown', e => {
       if (e.key === 'Enter' && e.target.dataset?.act === 'zoom') e.target.click();
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches?.('.member-card[data-act="mem"]')) {
+        e.preventDefault();
+        ACT.mem(e.target.dataset.v);
+        return;
+      }
       if (e.key === 'Escape') {
         if ($('#lb').open) {
           closeLightbox();
@@ -2764,6 +3234,124 @@
       f.reset();
     });
 
+    /* ================= BUKU TAMU (MOCKAPI) ================= */
+    function normalizeGbTs(val) {
+      if (!val) return 0;
+      if (typeof val === 'number') return val < 1e12 ? val * 1000 : val;
+      const p = Date.parse(val);
+      return Number.isNaN(p) ? 0 : p;
+    }
+
+    function formatGbTime(val) {
+      const ts = normalizeGbTs(val);
+      if (!ts) return 'Baru saja';
+      const sec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+      if (sec < 45) return 'Baru saja';
+      const min = Math.floor(sec / 60);
+      if (min < 60) return `${min} menit lalu`;
+      const hr = Math.floor(min / 60);
+      if (hr < 24) return `${hr} jam lalu`;
+      const day = Math.floor(hr / 24);
+      if (day < 7) return `${day} hari lalu`;
+      return new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }).format(new Date(ts));
+    }
+
+    function renderGuestbookUI() {
+      const countEl = $('#gb-count');
+      const listEl = $('#gb-list');
+      const refreshEl = $('#gb-refresh');
+      if (countEl) {
+        countEl.textContent = GB.loading && GB.entries.length === 0
+          ? '—'
+          : String(GB.entries.length).padStart(2, '0');
+      }
+      if (refreshEl) {
+        refreshEl.disabled = GB.loading;
+        refreshEl.textContent = GB.loading ? 'Memuat...' : '↻ Muat ulang';
+      }
+      if (!listEl) return;
+      if (GB.loading && GB.entries.length === 0) {
+        listEl.innerHTML = `<p class="team-gb-state">Memuat jejak pengunjung...</p>`;
+        return;
+      }
+      if (GB.error) {
+        listEl.innerHTML = `<div class="team-gb-error-box" role="alert"><span>${esc(GB.error)}</span><button type="button" class="team-pill-btn" data-act="gbRefresh">Coba lagi</button></div>`;
+        return;
+      }
+      if (GB.entries.length === 0) {
+        listEl.innerHTML = `<p class="team-gb-state">Belum ada jejak pengunjung. Jadilah yang pertama meninggalkan pesan!</p>`;
+        return;
+      }
+      listEl.innerHTML = `<div class="team-gb-grid">${GB.entries.map(item => `
+        <article class="team-gb-item">
+          <div class="team-gb-item-head">
+            <strong class="team-gb-author">${esc(item.name || 'Pengunjung')}</strong>
+            <span class="team-gb-time">${esc(formatGbTime(item.createdAt))}</span>
+          </div>
+          <p class="team-gb-text">${esc(item.message || '')}</p>
+        </article>`).join('')}</div>`;
+    }
+
+    async function loadGuestbook() {
+      GB.loading = true;
+      GB.error = '';
+      renderGuestbookUI();
+      try {
+        const res = await fetch(GUESTBOOK_API_URL, { headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(`Gagal memuat buku tamu (HTTP ${res.status}). Pastikan resource "guestbook" sudah dibuat di MockAPI.`);
+        const data = await res.json();
+        GB.entries = Array.isArray(data)
+          ? [...data].sort((a, b) => (normalizeGbTs(b.createdAt) - normalizeGbTs(a.createdAt)) || (Number(b.id || 0) - Number(a.id || 0)))
+          : [];
+      } catch (err) {
+        GB.error = err.message || 'Gagal memuat jejak tamu dari server.';
+      } finally {
+        GB.loading = false;
+        renderGuestbookUI();
+      }
+    }
+
+    document.addEventListener('submit', async e => {
+      const f = e.target;
+      if (f.id !== 'gb-form') return;
+      e.preventDefault();
+      const fb = $('#gb-feedback');
+      const btn = $('#gb-submit');
+      const nameVal = (f.elements.name?.value || '').trim();
+      const msgVal = (f.elements.message?.value || '').trim();
+
+      const showFb = (text, isErr) => {
+        if (!fb) return;
+        fb.hidden = !text;
+        fb.textContent = text;
+        fb.className = `team-gb-feedback ${isErr ? 'er' : 'team-gb-success'}`;
+      };
+
+      if (!nameVal) { showFb('Nama wajib diisi.', true); f.elements.name?.focus(); return; }
+      if (msgVal.length < 3) { showFb('Pesan singkat minimal 3 karakter.', true); f.elements.message?.focus(); return; }
+
+      showFb('', false);
+      if (btn) { btn.disabled = true; btn.textContent = 'Mengirim...'; }
+      try {
+        const res = await fetch(GUESTBOOK_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ name: nameVal, message: msgVal, createdAt: new Date().toISOString() })
+        });
+        if (!res.ok) throw new Error(`Gagal mengirim pesan (HTTP ${res.status}).`);
+        const created = await res.json();
+        GB.entries = [created, ...GB.entries];
+        GB.error = '';
+        renderGuestbookUI();
+        f.reset();
+        showFb('Terima kasih! Jejakmu berhasil tersimpan.', false);
+      } catch (err) {
+        showFb(err.message || 'Gagal mengirim jejak. Coba lagi ya.', true);
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'Kirim Jejak'; }
+      }
+    });
+
     /* ================= 09 INISIALISASI & RESIZE ================= */
     function layout() {
       geo();
@@ -2800,6 +3388,7 @@
 
     layout();
     setupGSAPExtras();
+    loadGuestbook();
     setTimeout(() => select(0), 500);
   </script>
 </body>

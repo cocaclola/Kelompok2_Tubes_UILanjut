@@ -84,10 +84,14 @@ export default function ExpView({ filters, onFilterChange }) {
               {c.issuer}, {c.year}
               <br />
               {owner ? owner.name : ''}
-              <br />
-              <a href={c.verifyUrl} target="_blank" rel="noopener noreferrer">
-                Verifikasi ↗
-              </a>
+              {c.verifyUrl && (
+                <>
+                  <br />
+                  <a href={c.verifyUrl} target="_blank" rel="noopener noreferrer">
+                    Verifikasi ↗
+                  </a>
+                </>
+              )}
             </div>
           );
         })}

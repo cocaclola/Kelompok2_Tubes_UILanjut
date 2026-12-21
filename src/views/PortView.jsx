@@ -1,5 +1,15 @@
-import React from 'react';
-import { PORTFOLIO_DATA, UNIQUE_TECH, getMember, placeholderImg } from '../data/portfolioData';
+import React, { useLayoutEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { Flip } from 'gsap/Flip';
+import { PORTFOLIO_DATA, getMember, placeholderImg } from '../data/portfolioData';
+
+gsap.registerPlugin(Flip);
+
+const isValidExternalUrl = (url) => {
+  if (!url || typeof url !== 'string') return false;
+  const trimmed = url.trim();
+  return /^https?:\/\//i.test(trimmed);
+};
 
 export default function PortView({
   selectedProjectId,
@@ -9,10 +19,60 @@ export default function PortView({
   onOpenLightbox
 }) {
   const { projects, members } = PORTFOLIO_DATA;
+  const gridRef = useRef(null);
+  const flipStateRef = useRef(null);
+
+  const isReducedMotion = () =>
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const handleFilterSelect = (key, value) => {
+    if (!isReducedMotion() && gridRef.current) {
+      const cards = gridRef.current.querySelectorAll('.card');
+      if (cards.length > 0) {
+        flipStateRef.current = Flip.getState(cards);
+      }
+    }
+    onFilterChange(key, value);
+  };
+
+  useLayoutEffect(() => {
+    if (!flipStateRef.current || selectedProjectId || !gridRef.current) {
+      flipStateRef.current = null;
+      return;
+    }
+    const state = flipStateRef.current;
+    flipStateRef.current = null;
+
+    if (isReducedMotion()) return;
+
+    const cards = gridRef.current.querySelectorAll('.card');
+    Flip.from(state, {
+      targets: cards,
+      duration: 0.4,
+      ease: 'power1.inOut',
+      stagger: 0.03,
+      onEnter: (els) =>
+        gsap.fromTo(
+          els,
+          { opacity: 0, scale: 0.92 },
+          { opacity: 1, scale: 1, duration: 0.35, ease: 'power2.out' }
+        ),
+      onLeave: (els) =>
+        gsap.to(els, { opacity: 0, scale: 0.92, duration: 0.25, ease: 'power2.in' })
+    });
+  }, [filters.pc, filters.pt, filters.pm, selectedProjectId, projects]);
 
   if (selectedProjectId) {
     const p = projects.find((x) => x.id === selectedProjectId);
     if (!p) return null;
+
+    const hasDemo = isValidExternalUrl(p.demoUrl);
+    const hasRepo = isValidExternalUrl(p.repoUrl);
+    const galleryItems =
+      Array.isArray(p.gallery) && p.gallery.length > 0
+        ? p.gallery
+        : [{ src: '', alt: p.title }];
 
     return (
       <>
@@ -28,15 +88,15 @@ export default function PortView({
         </h2>
         <p>{p.description}</p>
         <p>
-          {p.members.map((x, idx) => (
-            <React.Fragment key={x.id}>
-              <b>{getMember(x.id)?.name}</b>: {x.role}
+          {(p.members || []).map((x, idx) => (
+            <React.Fragment key={`${x.id}-${idx}`}>
+              <b>{getMember(x.id)?.name || x.id}</b>: {x.role}
               {idx < p.members.length - 1 ? <br /> : ''}
             </React.Fragment>
           ))}
         </p>
         <p>
-          {p.techStack.map((t) => (
+          {(p.techStack || []).map((t) => (
             <span className="bdg" key={t}>
               {t}
             </span>
@@ -44,20 +104,24 @@ export default function PortView({
         </p>
 
         <div className="gal">
-          {p.gallery.map((g, idx) => {
-            const imgSrc = g.src || placeholderImg(g.alt);
+          {galleryItems.map((g, idx) => {
+            const imgSrc = g.src || placeholderImg(g.alt || p.title);
+            const imgAlt = g.alt || p.title;
             return (
               <img
                 key={idx}
                 src={imgSrc}
-                alt={g.alt}
+                alt={imgAlt}
                 loading="lazy"
                 width="128"
                 height="80"
                 tabIndex="0"
-                onClick={() => onOpenLightbox(imgSrc, g.alt)}
+                onClick={() => onOpenLightbox(imgSrc, imgAlt)}
                 onKeyDown={(e) => {
-                  if (e.key === 'Enter') onOpenLightbox(imgSrc, g.alt);
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    onOpenLightbox(imgSrc, imgAlt);
+                  }
                 }}
               />
             );
@@ -65,10 +129,10 @@ export default function PortView({
         </div>
 
         <div className="row">
-          {p.id === 'p3' ? (
+          {hasDemo ? (
             <a
               className="btn"
-              href="https://beltwayofficepark.com/"
+              href={p.demoUrl}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -85,35 +149,59 @@ export default function PortView({
               Demo Langsung ↗
             </button>
           )}
-          <button
-            className="btn"
-            type="button"
-            disabled
-            style={{ opacity: 0.55, cursor: 'not-allowed' }}
-            title="Repositori tidak tersedia"
-          >
-            Repositori ↗
-          </button>
+          {hasRepo ? (
+            <a
+              className="btn"
+              href={p.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Repositori ↗
+            </a>
+          ) : (
+            <button
+              className="btn"
+              type="button"
+              disabled
+              style={{ opacity: 0.55, cursor: 'not-allowed' }}
+              title="Repositori tidak tersedia"
+            >
+              Repositori ↗
+            </button>
+          )}
         </div>
       </>
     );
   }
 
+  // Pilihan filter dibangkitkan otomatis dari data projects.json
+  const uniqueCategories = [...new Set(projects.map((p) => p.category).filter(Boolean))];
+  const uniqueTech = [...new Set(projects.flatMap((p) => p.techStack || []).filter(Boolean))];
+  const memberIdsInProjects = new Set(
+    projects.flatMap((p) => (p.members || []).map((x) => x.id))
+  );
+  const availableMembers = members.filter(
+    (m) => memberIdsInProjects.size === 0 || memberIdsInProjects.has(m.id)
+  );
+
   const categoryOptions = [
     ['all', 'Semua'],
-    ...[...new Set(projects.map((p) => p.category))].map((c) => [c, c])
+    ...uniqueCategories.map((c) => [c, c])
   ];
-  const techOptions = [['all', 'Semua'], ...UNIQUE_TECH.map((t) => [t, t])];
+  const techOptions = [
+    ['all', 'Semua'],
+    ...uniqueTech.map((t) => [t, t])
+  ];
   const memberOptions = [
     ['all', 'Semua'],
-    ...members.map((m) => [m.id, m.name])
+    ...availableMembers.map((m) => [m.id, m.name])
   ];
 
   const filteredList = projects.filter(
     (p) =>
       (filters.pc === 'all' || p.category === filters.pc) &&
-      (filters.pt === 'all' || p.techStack.includes(filters.pt)) &&
-      (filters.pm === 'all' || p.members.some((x) => x.id === filters.pm))
+      (filters.pt === 'all' || (p.techStack || []).includes(filters.pt)) &&
+      (filters.pm === 'all' || (p.members || []).some((x) => x.id === filters.pm))
   );
 
   return (
@@ -128,7 +216,8 @@ export default function PortView({
           Kategori
           <select
             value={filters.pc}
-            onChange={(e) => onFilterChange('pc', e.target.value)}
+            onChange={(e) => handleFilterSelect('pc', e.target.value)}
+            data-lenis-prevent
           >
             {categoryOptions.map(([v, t]) => (
               <option value={v} key={v}>
@@ -142,7 +231,8 @@ export default function PortView({
           Teknologi
           <select
             value={filters.pt}
-            onChange={(e) => onFilterChange('pt', e.target.value)}
+            onChange={(e) => handleFilterSelect('pt', e.target.value)}
+            data-lenis-prevent
           >
             {techOptions.map(([v, t]) => (
               <option value={v} key={v}>
@@ -156,7 +246,8 @@ export default function PortView({
           Anggota
           <select
             value={filters.pm}
-            onChange={(e) => onFilterChange('pm', e.target.value)}
+            onChange={(e) => handleFilterSelect('pm', e.target.value)}
+            data-lenis-prevent
           >
             {memberOptions.map(([v, t]) => (
               <option value={v} key={v}>
@@ -167,11 +258,12 @@ export default function PortView({
         </label>
       </div>
 
-      <div className="grid" aria-live="polite">
+      <div className="grid" ref={gridRef} aria-live="polite">
         {filteredList.length > 0 ? (
           filteredList.map((p) => (
             <button
               key={p.id}
+              data-flip-id={p.id}
               className="card"
               type="button"
               onClick={() => onSelectProject(p.id)}
@@ -179,7 +271,7 @@ export default function PortView({
               <b>{p.title}</b>
               <small>{p.category}</small>
               <br />
-              {p.techStack.map((t) => (
+              {(p.techStack || []).map((t) => (
                 <span className="bdg" key={t}>
                   {t}
                 </span>

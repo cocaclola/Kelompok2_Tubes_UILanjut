@@ -1,0 +1,36 @@
+# Environment & rahasia lokal (JANGAN PERNAH di-push ke GitHub)
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Dependensi & hasil build
+node_modules/
+dist/
+dist-ssr/
+.vercel/
+
+# Log & cache
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.vite/
+
+# File sementara & dokumen non-aplikasi
+NUL.css
+*.docx
+*.tmp
+
+# Sistem operasi & editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
