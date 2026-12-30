@@ -1713,6 +1713,16 @@ textarea[aria-invalid=true] {
     margin: 2px 0 0
 }
 
+.st-ok {
+    color: #175e4c;
+    font-weight: 700
+}
+
+.btn:disabled {
+    opacity: .6;
+    cursor: not-allowed
+}
+
 a {
     color: var(--ink);
     font-weight: 700

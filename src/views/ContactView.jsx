@@ -1,21 +1,41 @@
 import React, { useState } from 'react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
+import { sendContactMessage } from '../services/contactApi';
 
 export default function ContactView() {
   const { team, members } = PORTFOLIO_DATA;
 
-  const [formData, setFormData] = useState({ nama: '', email: '', pesan: '' });
+  const [formData, setFormData] = useState({
+    nama: '',
+    email: '',
+    pesan: '',
+    botcheck: false
+  });
   const [errors, setErrors] = useState({ nama: '', email: '', pesan: '' });
-  const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitState, setSubmitState] = useState({
+    type: '',
+    message: ''
+  });
 
   const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-    setErrors((prev) => ({ ...prev, [name]: '' }));
+    const { name, type, value, checked } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: type === 'checkbox' ? checked : value
+    }));
+    if (name in errors) {
+      setErrors((prev) => ({ ...prev, [name]: '' }));
+    }
+    if (submitState.type) {
+      setSubmitState({ type: '', message: '' });
+    }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submitting) return;
+
     let hasError = false;
     const newErrors = { nama: '', email: '', pesan: '' };
 
@@ -40,11 +60,28 @@ export default function ContactView() {
     setErrors(newErrors);
 
     if (hasError) {
-      setSubmitted(false);
+      setSubmitState({ type: '', message: '' });
       return;
     }
 
-    setSubmitted(true);
+    setSubmitting(true);
+    setSubmitState({ type: '', message: '' });
+
+    try {
+      await sendContactMessage(formData);
+      setFormData({ nama: '', email: '', pesan: '', botcheck: false });
+      setSubmitState({
+        type: 'success',
+        message: 'Terima kasih! Pesanmu sudah berhasil terkirim ke email tim kami.'
+      });
+    } catch (err) {
+      setSubmitState({
+        type: 'error',
+        message: err.message || 'Gagal mengirim pesan. Silakan coba lagi.'
+      });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -58,6 +95,17 @@ export default function ContactView() {
       </p>
 
       <form id="cf" noValidate onSubmit={handleSubmit}>
+        <input
+          type="checkbox"
+          name="botcheck"
+          checked={formData.botcheck}
+          onChange={handleChange}
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          style={{ display: 'none' }}
+        />
+
         <label htmlFor="c-nama">Nama</label>
         <input
           id="c-nama"
@@ -67,6 +115,7 @@ export default function ContactView() {
           aria-describedby="e-nama"
           aria-invalid={!!errors.nama}
           autoComplete="name"
+          disabled={submitting}
         />
         <p className="er" id="e-nama" aria-live="polite">
           {errors.nama}
@@ -82,6 +131,7 @@ export default function ContactView() {
           aria-describedby="e-email"
           aria-invalid={!!errors.email}
           autoComplete="email"
+          disabled={submitting}
         />
         <p className="er" id="e-email" aria-live="polite">
           {errors.email}
@@ -96,18 +146,37 @@ export default function ContactView() {
           onChange={handleChange}
           aria-describedby="e-pesan"
           aria-invalid={!!errors.pesan}
+          disabled={submitting}
         ></textarea>
         <p className="er" id="e-pesan" aria-live="polite">
           {errors.pesan}
         </p>
 
-        <button className="btn" type="submit">
-          Kirim pesan
+        <button className="btn" type="submit" disabled={submitting}>
+          {submitting ? 'Mengirim...' : 'Kirim pesan'}
         </button>
 
-        {submitted && (
-          <p id="st" role="status" aria-live="polite" style={{ marginTop: '8px' }}>
-            Terima kasih, pesanmu tercatat (simulasi, belum terkirim ke server).{' '}
+        {submitState.type === 'success' && (
+          <p
+            id="st"
+            className="st-ok"
+            role="status"
+            aria-live="polite"
+            style={{ marginTop: '8px' }}
+          >
+            {submitState.message}
+          </p>
+        )}
+
+        {submitState.type === 'error' && (
+          <p
+            id="st"
+            className="er st-err"
+            role="alert"
+            aria-live="polite"
+            style={{ marginTop: '8px' }}
+          >
+            {submitState.message}{' '}
             <a
               href={`mailto:${team.email}?subject=${encodeURIComponent(
                 'Pesan dari ' + formData.nama
